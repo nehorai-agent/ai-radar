@@ -16,6 +16,18 @@ Editorial rules (user decision, 2026-12-01 - readability fix):
 - Natural Hebrew with spaces. No hyphen compounding between Hebrew words
   (write "סאגת אתמול", "ההערכה הראשונה", "קבוצת 21 קריפטוגרפים"); hyphen only
   where standard (numbers, Latin terms like ML-KEM-512).
+
+Card body rules (user decision, 2026-12-01, second pass):
+- Open every card with a one-line <p class="tldr">שורה תחתונה: ...</p> (what to
+  do / why the reader cares) BEFORE the details.
+- No paragraph longer than ~2 mobile lines. Anywhere the text enumerates items
+  (numbered inline, colon-led fragments, semicolon chains), render a real
+  <ul><li> list instead.
+- Each bullet starts with a short bold lead-in label, e.g.
+  <li><b>קנה מידה גלקטי:</b> אפילו 2^1000 פעולות לא מספיקות.</li>
+- Keep the h3 sub-sections; under each h3 prefer bullets over prose. Prose only
+  for a genuinely single connected thought.
+- Each card's sources line stays at the bottom in .src small text.
 """
 import html
 import pathlib
