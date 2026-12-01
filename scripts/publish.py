@@ -3,6 +3,19 @@
 
 Usage: python3 scripts/publish.py YYYY-MM-DD input.html 'Headline' 'Short summary'
 Input is a trusted authored HTML fragment: review its facts and links before publication.
+
+Editorial rules (user decision, 2026-12-01 - readability fix):
+- Headline (H1): ONE short line naming the day's main story only, max ~10 words.
+  Never cram all the day's stories into the H1.
+- Summary: 1-2 sentences max. It renders as the intro under the H1 and as the home
+  hero lede - so the fragment must NOT repeat it. No thesis/lede block that
+  restates the same content; H1, intro and cards must not say the same thing twice.
+- The fragment goes: sources/cutoff line, then straight to the cards.
+- Each card's <summary> is its own clear short subheadline (a real title, not a
+  full paragraph) so the page scans: headline, card 1 title, card 2 title, ...
+- Natural Hebrew with spaces. No hyphen compounding between Hebrew words
+  (write "סאגת אתמול", "ההערכה הראשונה", "קבוצת 21 קריפטוגרפים"); hyphen only
+  where standard (numbers, Latin terms like ML-KEM-512).
 """
 import html
 import pathlib
