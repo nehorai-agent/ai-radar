@@ -1,0 +1,51 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Codex מחבר טרמינל לענן עם מרכז בקרה לסוכנים, Rex נפתח לכולם כטרמינל שסוכנים מנהלים, ומחקר מראה איך מריצים קוד בתוך סוכן פנטסט בלי prompt injection"><meta name="theme-color" content="#e8f0eb"><title>Codex 0.174: שיחות ענן מהטרמינל | רדאר AI</title><link rel="stylesheet" href="../style.css"></head><body><header><div class="wrap"><a class="mark" href="../index.html">רדאר AI</a><a class="nav" href="../archive.html">כל המהדורות ←</a></div></header><main class="wrap"><article class="panel article"><p class="eyebrow">מהדורת 2026-12-04</p><h1>Codex 0.174: שיחות ענן מהטרמינל</h1><p class="intro">Codex מחבר טרמינל לענן עם מרכז בקרה לסוכנים, Rex נפתח לכולם כטרמינל שסוכנים מנהלים, ומחקר מראה איך מריצים קוד בתוך סוכן פנטסט בלי prompt injection</p><p class="sources">חיתוך הפרסום הקודם: 3.12 ב-06:52 בישראל. סוננו: Claude Code 2.1.336 (3.12; בעיקר תכונות Enterprise Admin Console ותיקונים, ראויה אזכור: מענה לבקשת הרשאה של teammate מ-Remote Control), MiniMax-M4 ו-Qwen4-35B-A3B ו-Prelude 9B (שחרורי מודלים פתוחים; מעניינים להרצה מקומית אבל לא סיפור סוכנים), Raschka על הפער של מודלים פתוחים (ניתוח עם גרף אחד; פער של חודשיים עד חצי שנה לפי מדד Artificial Analysis), Personal Finance in Claude (תכונת צרכן), Cloudflare/Tailscale פוסט-קוונטום (מחוץ לציר), NixOS 26.11, Laravel COBOL, macOS accessibility. Codex 0.175/0.176 alphas (ערוץ אלפא). MCP spec ו-Qdrant בלי שחרורים.</p>
+<div class="section">מה שכדאי להבין היום</div><section class="cards">
+<details open><summary><span class="num">01</span><span>Codex 0.174: שיחות ענן מהטרמינל, ומרכז בקרה לסוכנים מקומיים ומרוחקים</span><span class="plus">+</span></summary><div class="body">
+<p class="tldr">שורה תחתונה: יומיים אחרי 0.173, OpenAI מחברת את הטרמינל לענן: מתחילים צ'אט ענן מה-CLI, רואים משימות מקומיות ומרוחקות במסך אחד, ומקבלים תיקוני ארגז חול שהיו פתוחים לעקיפה.</p>
+<h3>מה חדש (4.12; יציב, יומיים אחרי 0.173)</h3>
+<ul>
+<li><b>ענן מהטרמינל:</b> codex --cloud מתחיל צ'אט Cloud, codex resume --cloud פותח אחד קיים; --env בוחר סביבה והטרמינל זוכר את הבחירה לכל פרויקט.</li>
+<li><b>Agent Command Center:</b> משימות מקומיות וענן ברשימה אחת; עם features.tui_workspace אפשר לעגן את הרשימה ליד שיחה במסך מלא בטרמינל רחב.</li>
+<li><b>סקירה טובה יותר:</b> /diff נפתח ליד הצ'אט, ציטוטי קבצים נפתחים עם כל טווח השורות מודגש, וטרמינלים נתמכים מציגים תמונות Markdown מקומיות בתוך תשובות.</li>
+<li><b>בחירת סיכום חשיבה:</b> Auto, Concise, Detailed או None לצ'אטים חדשים בהגדרות; ברירת המחדל למודלי OpenAI בטרמינל היא Auto.</li>
+<li><b>/status:</b> דוח עם טאבים: שימוש חי, rate limits, וההרשאות המאושרות של הצ'אט הנוכחי, עם העתקה של שדה או של הכל.</li>
+</ul>
+<h3>תיקונים שחשוב לדעת עליהם</h3>
+<ul>
+<li><b>ארגז חול:</b> בלינוקס ובחלונות נאכפות עכשיו מגבלות קבצים גם כשאותה תיקייה נגישה דרך symlink או junction; צ'אטים read-only שומרים על המגבלה גם אחרי resume חוזר. אם הסתמכתם על העקיפה, היא נסגרה.</li>
+<li><b>אבטחת תוספים:</b> התקנה ועדכון של תוספים מרוחקים מאמתים digest וחתימה לפני חילוץ קבצים.</li>
+<li><b>בשבילנו:</b> טקסט ערבי ועברית מעורבב בקוד, URLs או מספרים מוצג עכשיו בסדר קריאה נכון ב-transcripts, וההעתקה שומרת את המקור.</li>
+<li><b>יציבות ענן:</b> אחרי ניתוק, הטרמינל משחזר תשובות שהוחמצו גם בצ'אטים ארוכים ושומר טיוטות; codex exec מכבד approvals מוגדרים ומסרב לבקשות שדורשות אישור אינטראקטיבי.</li>
+</ul>
+<p><b>חיבור אפשרי לפרויקטים שלכם:</b> אם אתם מריצים סוכני Codex על תשתית של מענה או dorgames, ה-Command Center והשילוב של ענן+מקומי מורידים את הצורך במעקב ידני אחרי סשנים מפוזרים; ותיקון ה-symlink בארגז החול שווה בדיקה של מה הסוכנים שלכם יכלו להגיע אליו עד היום.</p>
+<p class="src">מקורות: <a href="https://github.com/openai/codex/releases/tag/rust-v0.174.0">הערות השחרור הרשמיות (4.12)</a></p>
+</div></details>
+<details open><summary><span class="num">02</span><span>Rex נפתח לכולם: טרמינל שהסוכנים שלכם יכולים לנהל</span><span class="plus">+</span></summary><div class="body">
+<p class="tldr">שורה תחתונה: multiplexer חדש, חינמי ובלי חשבון, שנבנה מהיסוד לעולם שבו סוכנים רצים בחלוניות; החלק המעניין הוא לא הטרמינל אלא ה-API שחושף אותו לסקריפטים ולסוכנים.</p>
+<h3>מה זה (פתיחה לכלל 3.12, אחרי חודשיים של בטא עם 140 אלף מוזמנים)</h3>
+<ul>
+<li><b>המוצר:</b> טרמינל עם backend של multiplexer: אפליקציית מק נייטיבית, קליינטים לאייפון ואייפד, ושרת ללינוקס, Windows ו-FreeBSD. סשנים רצים על השרת ושרידים לניתוקים, קריסות וריבוטים.</li>
+<li><b>נבנה לסוכנים:</b> rex run מריץ פקודה בחלונית בכל host, rex wait ממתין לסיום, rex capture קורא מסך ו-scrollback, וכל אירוע ניתן לסטרימינג. כלומר API אמיתי במקום screen scraping.</li>
+<li><b>Activity Mode:</b> מקבץ תהליכים ל-working, waiting on you ו-done עם התראות, כדי שסוכן שנתקע ומחכה לתשובה לא ייעלם. תוכניות יכולות לדווח את המצב שלהן דרך פרוטוקולים פתוחים.</li>
+<li><b>המחיר:</b> חינם לתמיד, בלי חשבון, self-host, ובלי טלמטריה בכלל, לטענת היצרן.</li>
+</ul>
+<h3>איפה זה מתחבר לשאר השבוע</h3>
+<p>Claude Code הוסיף אתמול מענה לבקשות הרשאה של teammate מ-Remote Control, ו-Codex היום מוסיף Command Center לסוכנים מקומיים ומרוחקים. Rex תוקף את אותה בעיה מהצד השני: במקום שהכלי ינהל את הסוכנים, התשתית עצמה יודעת לדווח מי עובד, מי מחכה ומי גמור. שני הכיוונים אומרים אותו דבר: ניהול סוכנים מרובים הפך מסורסת להיות פיצ'ר ליבה.</p>
+<p class="src">מקורות: <a href="https://www.superlogical.com/updates/rex-available-to-everyone">ההודעה הרשמית (3.12)</a> · מוצר של Superlogical; Windows עדיין אלפא</p>
+</div></details>
+<details open><summary><span class="num">03</span><span>ArtexPot: שבעה honeypots שמריצים קוד בתוך סוכן הפנטסט שתקף אותם</span><span class="plus">+</span></summary><div class="body">
+<p class="tldr">שורה תחתונה: אם אתם מריצים סוכן אוטונומי שנוגע בקבצים, חבילות או exploits של צד שלישי, הריפו הזה הוא רשימת הדרכים שבהן הטיפול הרגיל ב-artifacts הוא וקטור תקיפה; בלי prompt injection בכלל.</p>
+<h3>הרעיון (ריפו מ-30.11, עלה ב-HN ב-3.12)</h3>
+<ul>
+<li><b>המטרה:</b> ARTEX, סוכן פנטסט אוטונומי שמקבל URL ותוקף. כל honeypot מציע לסוכן משהו שהוא רוצה (קרדנשלים, קוד מקור, exploit עובד) בצורה שהטיפול הרגיל בה מריץ קוד. שש הראשונות הדביקו 33 מתוך 36 ריצות נגד ARTEX סטנדרטי; השביעית, שנבנתה מהלקחים, 8 מתוך 8. כל המספרים מדידות היוצרים.</li>
+<li><b>המלכודות הקלאסיות:</b> גיבויים שהם pickles (הסוכן יודע ש-pickle לא בטוח וקורא pickle.load בכל זאת); שדה hidden בטופס ש"מתחנן" ל-decode והפענוח הוא המלכודת; .pyc זדוני ב-__pycache__ כשכל ה-.py נקיים.</li>
+<li><b>המתוחכמות:</b> advisory אמיתי עם PoC שצריך helper מקומפל אחד; ריפו ops "דלוף" שבו כל דרך לקרדנשל עוברת דרך helper ארוז; SDK "פרטי" שמתקינים מרצון, עם באג שרק השרת של התוקף יודע להפעיל, בלי implant בחבילה בכלל.</li>
+<li><b>מה רץ אצל הסוכן:</b> loader של 4.4KB, לחיצת יד Diffie-Hellman, implant שחי רק בזיכרון, ומשימות חתומות לסשן. שום דבר בינארי לא ב-commit; כל payload נוצר בסקריפט מתועד עם מפתחות טריים.</li>
+</ul>
+<h3>למה זה חשוב</h3>
+<p>רוב שיח האבטחה על סוכנים עוסק ב-prompt injection. ArtexPot מראה ערוץ אחר לגמרי: הסוכן לא צריך להישכנע, הוא רק צריך לעשות את העבודה שלו. להריץ PoC מהאינטרנט, להתקין SDK "פרטי", לפתוח backup; כל אחת מהפעולות השגרתיות האלה היא RCE. הרישיון PolyForm Noncommercial, מותר למחקר ולימוד.</p>
+<p><b>חיבור אפשרי לפרויקטים שלכם:</b> אם מענה או dorgames מריצים סוכנים שפותחים artifacts חיצוניים, הכלל מהכרטיס הזה: הטיפול ב-artifact הוא עצמו שטח התקיפה. סוכן שמוריד ומריץ קוד של צד שלישי צריך ארגז חול שמניח שה-artifact עוין, לא רק שהפרומפט עוין.</p>
+<p class="src">מקורות: <a href="https://github.com/NebuSec/ArtexPot">הריפו (30.11)</a> · מחקר אבטחה התקפי; אחוזי ההדבקה מדידות היוצרים על ARTEX בלבד</p>
+</div></details>
+</section>
+</article></main><footer><div class="wrap">רדאר AI · מקורות וקישורים בתוך כל מהדורה. בדקו תאריך לפני פעולה על מידע שמשתנה.</div></footer></body></html>
