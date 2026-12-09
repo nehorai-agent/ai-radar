@@ -1,0 +1,69 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="מדיניות השימוש החדשה נגד קריפטאנליזה, נתוני OpenRouter על תעבורת הסוכנים, Codex v0.175.0 יציב, ועדכון בחדירה ל-CI של HashiCorp"><meta name="theme-color" content="#e8f0eb"><title>Anthropic אוסרת שבירת הצפנה עם Claude | רדאר AI</title><link rel="stylesheet" href="../style.css"></head><body><header><div class="wrap"><a class="mark" href="../index.html">רדאר AI</a><a class="nav" href="../archive.html">כל המהדורות ←</a></div></header><main class="wrap"><article class="panel article"><p class="eyebrow">מהדורת 2026-12-09</p><h1>Anthropic אוסרת שבירת הצפנה עם Claude</h1><p class="intro">מדיניות השימוש החדשה נגד קריפטאנליזה, נתוני OpenRouter על תעבורת הסוכנים, Codex v0.175.0 יציב, ועדכון בחדירה ל-CI של HashiCorp</p><p class="sources">חיתוך הפרסום הקודם: 8.12 ב-06:59 בישראל. סוננו: Nano Banana 3 של גוגל (מודל תמונות; מחוץ לצירי הרדאר), הכתבה ב-LessWrong על הרצאת חג המולד של Knuth, "Claude and The Art of Computer Programming" (מתוארכת 4.12; מחוץ לחלון, אבל שווה קריאה: כולל השעיית קרן הבאגים של TAOCP אחרי מבול שגיאות ש-AI מצא), Copilot Fusion של GitHub (7.12; טענות ספק: מקום ראשון ב-Artificial Analysis Coding Agent Index ו-71.2% ב-Terminal-Bench 4.1 בעלות נמוכה בהרבה; לא אומתו עצמאית), Claude Code v2.1.340 (8.12; בקרות ניהול לארגונים, audit ב-Gateway, ותיקון לרגרסיית הפלאגינים של 2.1.339 מכרטיס 03 אתמול), פוסט על פיתוח LLM מקומי (7.12; דעה), ו-EU Chat Control (מחוץ לציר). Qdrant ושרתי MCP בלי שחרורים חדשים.</p>
+<div class="section">מה שכדאי להבין היום</div><section class="cards">
+<details open><summary><span class="num">01</span><span>Anthropic מעדכנת את מדיניות השימוש: איסור על שבירת הצפנה עם Claude</span><span class="plus">+</span></summary><div class="body">
+<p class="tldr">שורה תחתונה: ההבטחה מההצהרה המשותפת מ-5.12 הופכת למדיניות כתובה: אסור להשתמש ב-Claude כדי לפתח שיטות חדשות לשבירת קריפטוגרפיה נפוצה; ההגנות כבר חיות על המודלים החדשים, וAnthropic מודה שיהיו חסימות שגויות של מחקר לגיטימי.</p>
+<h3>מה השתנה (8.12; ה-changelog הרשמי)</h3>
+<ul>
+<li><b>האיסור:</b> שימוש ב-Claude לפיתוח דרכים חדשות או משופרות לשבור קריפטוגרפיה נפוצה בשימוש אמתי, או לפתור את הבעיות המתמטיות שהאבטחה שלה נשענת עליהן; כולל תקפות על תקנים נוכחיים, על התחליפים הפוסט קוונטיים, ועל תכנון פרוטוקולי תקשורת מאובטחת.</li>
+<li><b>הביצוע:</b> ההגנות חיות על Opus 5.5, Fable 5.2 ו-Mythos 5.2; לפי Anthropic ייפגעו פחות מ-0.006% מהסשנים ב-Opus; חסימות יופיעו תחת קטגוריית cryptanalysis ויחולו על כל הלקוחות, כולל תוכנית ה-Cyber Verification.</li>
+<li><b>מה עדיין מותר:</b> להוסיף הצפנה לאפליקציה, לתקן באגים בקוד קריפטוגרפי (cipher suites ישנים, seeds חלשים), ולפתח אלגוריתמים קוונטיים לא קריפטוגרפיים.</li>
+<li><b>הווידוי:</b> ההגנות עלולות לחסום גם תכנון קריפטוגרפיה חדשה ומתמטיקה חופפת כמו תורת המספרים וסיבוכיות; Anthropic מבטיחה לצמצם false positives ומפנה לדיווח ב-/feedback.</li>
+</ul>
+<h3>העימות שכבר מתחיל</h3>
+<ul>
+<li><b>מול:</b> הקריפטוגרף Paul Grubbs פרסם (8.12) מאמר תגובה: ההגבלות עלולות לחנוק מחקר אקדמי עצמאי; הוא מדווח שעמיתים כבר נדחים בעבודות שגרתיות שהמודלים שמחו לסייע בהן לפני שבועות ספורים, ומזהיר שה-NSA עלול "לנצח את מלחמת הקריפטו הבאה בלי ירייה אחת, בשם בטיחות AI".</li>
+<li><b>חיבור אפשרי לפרויקטים:</b> אם סוכני מענה או Podcasto נוגעים בקוד קריפטוגרפי דרך Claude, תכנון פרוטוקול חדש או ניתוח חולשות ייחסם; הוספת הצפנה לקוד ותיקון צורות ישנות נשארים מותרים לפי המדיניות.</li>
+</ul>
+<p class="src">מקורות: <a href="https://claude.com/changelog/cyber-safeguards-cryptanalysis">ה-changelog של Anthropic (8.12)</a> · <a href="https://web.eecs.umich.edu/~paulgrub/essay.html">המאמר של Grubbs (8.12)</a> · נתון ה-0.006% הוא של Anthropic; טרם נמצאה הערכה עצמאית של היקף החסימות</p>
+</div></details>
+<details open><summary><span class="num">02</span><span>State of AI של OpenRouter: 79% מהטוקנים כבר נשלחים על ידי סוכנים</span><span class="plus">+</span></summary><div class="body">
+<p class="tldr">שורה תחתונה: נתוני השימוש הגולמיים של OpenRouter ל-2026 מכמתים את המעבר לסוכנים: התעבורה גדלה פי ~46 בתוך שנה, הסוכנים עקפו את הבני אדם, וכלכלת המטמון היא הפער שמחליט אם מוצר סוכנים רווחי.</p>
+<h3>המספרים (8.12; 3.1 קוודריליון טוקנים על הפלטפורמה השנה)</h3>
+<ul>
+<li><b>הצמיחה:</b> בשבוע האחרון של נובמבר זרמו 250 טריליון טוקנים, מול 5.4 טריליון בשבוע המקביל של דצמבר 2025; מאז סוף ספטמבר, כל שבוע מלא גדול מכל השנה הקודמת ביחד.</li>
+<li><b>ההיפוך:</b> מפתחות API סוכניים שלחו 79% מהטוקנים בנובמבר, מול 19% בדצמבר 2025.</li>
+<li><b>הצורה:</b> בקשה סוכנית ממוצעת נושאת 86,200 טוקנים מול כ-3,500 בבקשה אנושית, פער של פי 24; סוכנים קוראים מחדש את העבודה של עצמם עשרות פעמים בתוך משימה אחת.</li>
+<li><b>הכלכלה:</b> טוקן קלט לא מהמטמון עולה כמעט פי 8 מטוקן מהמטמון; לכן התעשייה כולה מתאימה את הצינורות לשמור כמה שיותר קונטקסט ב-cache.</li>
+</ul>
+<h3>למה זה חשוב</h3>
+<ul>
+<li><b>קריאת הגרף:</b> הדוח הוא טלמטריה של OpenRouter בלבד, לא של כל העולם; אבל כמדד מגמה של שימוש בסוכנים זה אחד המקורות הגלויים הטובים שיש.</li>
+<li><b>חיבור אפשרי למענה:</b> אם מריצים סוכנים בפרודקשן, ההבדל בין קלט מהמטמון לקלט רגיל הוא פי 8; תכנון הצינור סביב cache hits הוא החלטת עלות, לא אסתטיקה.</li>
+</ul>
+<p class="src">מקורות: <a href="https://openrouter.ai/state-of-ai/2026">הדוח המלא (8.12)</a> · נתוני פלטפורמה של ספק; המספרים משקפים את משתמשי OpenRouter</p>
+</div></details>
+<details open><summary><span class="num">03</span><span>Codex v0.175.0 יציב: משימות ענן מהטרמינל ו-/diff על כל עץ העבודה</span><span class="plus">+</span></summary><div class="body">
+<p class="tldr">שורה תחתונה: אחרי שבועות של אלפאות, Codex יוצא בגרסה יציבה (9.12) עם גשר רציני בין טרמינל לענן, ושני שברים שכדאי לדעת עליהם לפני שמעדכנים סקריפטים.</p>
+<h3>מה חדש (9.12; openai/codex)</h3>
+<ul>
+<li><b>ענן מהטרמינל:</b> <code>codex exec --cloud</code> מריץ משימות Cloud מסקריפטים, מחדש threads קיימים ומזרים תוצאות כ-JSON; במקומם הוסרו <code>codex cloud</code> ו-<code>codex apply</code> הישנים.</li>
+<li><b>/diff:</b> מציג שינויים staged, unstaged ו-untracked על כל ה-worktree, גם כשמריצים מתוך תתי תיקיות.</li>
+<li><b>פלאגינים:</b> Agent Plugins יכולים להצהיר hooks ב-<code>plugin.json</code> בזרימת האישור הקיימת.</li>
+<li><b>עוד:</b> <code>/status</code> מציג מגבלות קצה של ספקי מודל מותאמים, ו-<code>tui.max_conversation_width</code> מצמצם רוחב שיחה בטרמינלים רחבים.</li>
+<li><b>שבר נוסף:</b> <code>-c</code> ו-<code>--config</code> הוצאו משימוש למפתחות מדורגים; להשתמש בדגלים ייעודיים או ב-config.toml.</li>
+</ul>
+<h3>תיקונים בולטים</h3>
+<ul>
+<li><b>הזנה:</b> ה-TUI נשאר רספונסיבי עם תמונות והדבקות ב-WSL; Ctrl+C ו-Ctrl+D חזרו לעבוד בפריסות מקלדת לא לטיניות.</li>
+<li><b>בטיחות:</b> <code>--approve-for-me</code> לא דולף יותר לשיחות חדשות שנפתחות ב-/new או /resume.</li>
+</ul>
+<p class="src">מקורות: <a href="https://github.com/openai/codex/releases/tag/rust-v0.175.0">הערות השחרור v0.175.0 (9.12)</a></p>
+</div></details>
+<details open><summary><span class="num">04</span><span>החזרה מאוחרת (7.12): חדירה ל-CI של HashiCorp; העדכון מרגיע אבל החקירה פתוחה</span><span class="plus">+</span></summary><div class="body">
+<p class="tldr">שורה תחתונה: חדירה למערכות ה-CI שבונות וחותמות על Terraform ו-Vault; נכון ל-8.12 אין ראיה שהריליסים עצמם נפגעו, אבל הבדיקה של ספקי Terraform עדיין רצה, וHashiCorp מבקשת לעכב שדרוגים אוטומטיים.</p>
+<h3>מה קרה (בולטין 7.12, עודכן 8.12)</h3>
+<ul>
+<li><b>האירוע:</b> ב-5.12 זוהתה פעילות זדונית במערכות ה-CI של HashiCorp; החקירה בוחנת אם קרדנשלים של תהליכי הבנייה, החתימה וההפצה נחשפו.</li>
+<li><b>מה אומת נקי:</b> מפתח החתימה Signore1 לא נחשף; לא זוהתה חתימת ריליס בלתי מורשית ב-4-8.12; קומיטים ו-workflows נסקרו ללא ממצא; הבינאריים של Vault Community ו-Enterprise עברו אימות תקינות.</li>
+<li><b>מה עוד פתוח:</b> ספקי Terraform ומנועי ה-credentials של Vault נמצאים עדיין בבדיקה, והחקירה הכוללת לא הסתיימה.</li>
+<li><b>ההנחיות:</b> לנעוץ תלויות ב-dependency lock files, להוריד ספקים רק מערוצים רשמיים, ולהימנע זמנית משדרוגים אוטומטיים של Terraform ושל הספקים.</li>
+</ul>
+<h3>למה זה משנה</h3>
+<ul>
+<li><b>הדפוס:</b> שרשרת האספקה של כלי התשתית עצמם היא מטרה; CI שחותם על ריליסים הוא נקודת הכשל היחידה שכולם תלויים בה.</li>
+<li><b>חיבור אפשרי לפרויקטים:</b> אם מענה או dorgames פורסים עם Terraform, זה הזמן לנעוץ גרסאות ספקים ולעכב שדרוגים עד שהוולידציה של HashiCorp מסתיימת.</li>
+</ul>
+<p class="src">מקורות: <a href="https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844">הבולטין הרשמי (7.12, עודכן 8.12)</a> · כל הממצאים הם של HashiCorp עצמה; החקירה עדיין פתוחה</p>
+</div></details>
+</section>
+</article></main><footer><div class="wrap">רדאר AI · מקורות וקישורים בתוך כל מהדורה. בדקו תאריך לפני פעולה על מידע שמשתנה.</div></footer></body></html>
