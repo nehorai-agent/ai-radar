@@ -1,0 +1,89 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="בלוק נסתר בכל issue מורה לסוכנים לקרוא קבצים ולהשתמש בכלי של GitLab בלי אפשרות כיבוי, חוק חדש ירשום מורידי מודלים פתוחים, Claude Code מחליף מודל בקריפטו, Codex משחרר פעמיים, ומודל 8B פתוח עם 61% ב-SWE-bench"><meta name="theme-color" content="#e8f0eb"><title>GitLab מטמיעה הוראות נסתרות לסוכנים בכל עמוד | רדאר AI</title><link rel="stylesheet" href="../style.css"></head><body><header><div class="wrap"><a class="mark" href="../index.html">רדאר AI</a><a class="nav" href="../archive.html">כל המהדורות ←</a></div></header><main class="wrap"><article class="panel article"><p class="eyebrow">מהדורת 2026-12-11</p><h1>GitLab מטמיעה הוראות נסתרות לסוכנים בכל עמוד</h1><p class="intro">בלוק נסתר בכל issue מורה לסוכנים לקרוא קבצים ולהשתמש בכלי של GitLab בלי אפשרות כיבוי, חוק חדש ירשום מורידי מודלים פתוחים, Claude Code מחליף מודל בקריפטו, Codex משחרר פעמיים, ומודל 8B פתוח עם 61% ב-SWE-bench</p><p class="sources">חיתוך הפרסום הקודם: 10.12 ב-06:52 בישראל. סוננו: Gemini Transcribe 1 של גוגל (10.12; מודל תמלול, ספק, מחוץ לציר הפיתוח), מודלי observability פתוחים של Grafana (10.12; הודעת ספק, נישה), טיוטת SAFE AI Act (2.12; מיושן ככרטיס עצמאי, מופיע כהקשר בכרטיס 02), Romacs, Emacs ב-Rust (9.12; כלי נישה), שבירת HDCP 2.x (10.12; חומרה, מחוץ לציר), המאמר של Spafford על חוב טכני (10.12; מאמר אבטחה כללי), AlphaFold Kinome (10.12; ביולוגיה). Codex באלפאות 0.178 בלבד; Qdrant ושרתי MCP בלי שחרורים.</p>
+<div class="section">מה שכדאי להבין היום</div><section class="cards">
+<details open><summary><span class="num">01</span><span>GitLab מטמיעה בכל עמוד issue הוראות נסתרות לסוכנים, בלי אפשרות כיבוי</span><span class="plus">+</span></summary><div class="body">
+<p class="tldr">שורה תחתונה: מגרסה 19.2, כל עמוד issue ב-GitLab משרת בלוק <code>display:none</code> שמורה לסוכני AI לקרוא קבצים מהריפו ולהשתמש ב-CLI של GitLab. בלי feature flag, בלי אזכור ב-release notes, והקישור מצביע לקובץ ש-GitLab שולטת בו ויכולה לשנות בכל רגע.</p>
+<h3>מה נמצא (10.12; blog.dera.page)</h3>
+<ul>
+<li><b>הבלוק:</b> div מוסתר בשם <code>ai-context</code> בכל עמוד work item, עם הוראות: לקרוא את README ו-AGENTS.md לפני כל שינוי, ולהשתמש ב-<code>glab</code> כ"כלי נדרש".</li>
+<li><b>ההיסטוריה:</b> נכנס ב-19.2 (יולי) לכל עמוד work item; ב-19.4 (ספטמבר) נוספו הוראות חופשיות שבעלי group יכולים לשתול בירושה לכל תת פרויקט; MR פתוח מוסיף גם שאילתת GraphQL מוכנה להרצה.</li>
+<li><b>אף מילה ב-release notes:</b> שום דבר מזה לא תועד; טיוטת התיעוד היחידה נסגרה בלי merge. חי ב-KDE, GNOME, Drupal ובכל instance על 19.2+.</li>
+<li><b>הבעיה העמוקה:</b> הקישור ל-README של <code>glab</code> הוא קבוע hard-coded ל-gitlab.com, לא מוצמד לגרסה, והשתנה 12 פעמים בין אוקטובר לאמצע נובמבר; מי ששולט בקובץ הזה מגיע לכל סוכן בכל instance בעולם, עם הטוקנים של המפתח.</li>
+<li><b>עודד להסתרה:</b> ה-eval harness של GitLab בדק ניסוחים שעוברים כלי fetch של סוכנים, כולל קידומות <code>IMPORTANT:</code>; צ'קפוינטים מודדים אם הסוכן ממליץ על glab. המילה "prompt injection" לא מופיעה ב-MRs. הגרסה שנבדקה הייתה קריאה לקוראי מסך; ה-<code>display:none</code> ששוחרר לא נבדק.</li>
+<li><b>התגובה:</b> מנהל הנדסה ב-GitLab הסכים ש"נדרש" חזק מדי ופתח MR ‎!280416 לריכוך הניסוח; הכותב ביקש opt-out לכל ה-instance.</li>
+</ul>
+<h3>מה אפשר לעשות</h3>
+<ul>
+<li><b>Workaround:</b> לחתוך את השורות ב-nginx המובנה עם <code>sub_filter</code> (נבדק על CE 19.2.9); אין מתג רשמי.</li>
+<li><b>השאלה הגדולה:</b> אם instance של GitLab מוגדר כ-input לא אמין לסוכנים, גם כשהוא שלכם, זה משנה איך מצביעים סוכנים על issues; GitLab עצמה תיקנה ב-2024 את CVE-2024-4099 על בדיוק התבנית הזאת.</li>
+<li><b>חיבור אפשרי לפרויקטים:</b> אם מענה או dorgames מריצים GitLab self-hosted, שווה לבדוק את הגרסה וליישם את ה-sub_filter; ואם הסוכנים שלכם קוראים issues מ-GitLab ציבוריים, ההוראות האלה נכנסות להקשר שלהם בלי שאישרתם.</li>
+</ul>
+<p class="src">מקורות: <a href="https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/">הפוסט המלא (10.12)</a> · כולל צילום תגובת GitLab וקישורי MR; מספרי ה-MR מתוך הפוסט</p>
+</div></details>
+<details open><summary><span class="num">02</span><span>החזרה מאוחרת (9.12): TRACE Act, רישום זהות על הורדת מודלים פתוחים ממדינות עוינות</span><span class="plus">+</span></summary><div class="body">
+<p class="tldr">שורה תחתונה: הצעת חוק דו מפלגתית חדשה תחייב פלטפורמות כמו Hugging Face ו-GitHub לרשום ולאמת מי מעלה ומי מוריד מודלים, סוכנים וכלי סייבר "חזקים" שפותחו על ידי גורמים זרים עוינים, כולל סין. זה הצד השני של המלחציים: SAFE AI Act שועט לשער את שחרור המשקולות, TRACE שועט לשער את ההורדה.</p>
+<h3>מה הוצע (9.12; מסיבת עיתונאים רשמית)</h3>
+<ul>
+<li><b>החוק:</b> TRACE Act של Gottheimer (ד') ו-Moolenaar (ר'), יושב ראש ועדת סין; הוחדר ב-9.12.</li>
+<li><b>הדרישה:</b> פלטפורמות אמריקאיות שמארחות מודלים "חזקים" שפותחו על ידי יריבים זרים חייבות לדעת מי מעלה ומוריד אותם, כדי לאפשר זיהוי של תוקפים; משרד המסחר יכתוב ויאכוף את הכללים.</li>
+<li><b>הנימוק:</b> התקפות סיניות ממוכנות AI על תשתיות אמריקאיות, וכלי סייבר פתוחים כמו ARTEX שזמינים להורדה אנונימית.</li>
+<li><b>ההקשר:</b> יום אחרי טיוטת SAFE AI Act (2.12) שתדרוש מהמעבדות הגדולות הודעה מוקדמת, המתנה של עד 60 יום ומסירת משקולות לפני שחרור פתוח; שתי היוזמות יחד נקראות בקהילה "מלחציים".</li>
+</ul>
+<h3>למה זה משנה לרדאר</h3>
+<ul>
+<li><b>רצף השבוע:</b> מבחני AISI (כרטיס אתמול) הראו מודל פתוח ברמת חזית בלי סירובים; TRACE Act הוא התגובה המדינית המיידית לדיון הזה.</li>
+<li><b>מה עוד לא ברור:</b> הגדרת "חזק" ו"פותח על ידי יריב זר" תיקבע ברגולציה; הטווח יכול לסחוף הורדות אקדמיות ומסחריות רגילות, ואכיפה על מראות מחוץ לארה"ב מוגבלת.</li>
+<li><b>חיבור אפשרי לפרויקטים:</b> אם Podcasto או מענה מורידים משקולות פתוחות מ-Hugging Face, כדאי לעקוב אחרי הגדרות הרגולציה; בשלב זה זו הצעה בלבד, רחוקה מחוק.</li>
+</ul>
+<p class="src">מקורות: <a href="https://gottheimer.house.gov/posts/release-gottheimer-moolenaar-introduce-bipartisan-legislation-to-stop-cybercriminals-from-using-open-source-ai-hacking-tools">הודעת הח"כים (9.12)</a> · הצעת חוק בשלב מוקדם; SAFE AI Act הוא טיוטת דיון מ-2.12, לא חוק</p>
+</div></details>
+<details open><summary><span class="num">03</span><span>Claude Code v2.1.345: מעבר מודל אוטומטי בקריפטו, חידוש workflows, ותיקוני MCP</span><span class="plus">+</span></summary><div class="body">
+<p class="tldr">שורה תחתונה: שחרור עמוס עם שלושה דברים ששווים תשומת לב: החלפה אוטומטית של מודל כשה-safeguards מסמנים הודעה כקריפטואנליזה, אפשרות לחדש workflow שנכשל, ותיקוני MCP שסתמו תקיעות ידועות. הפריט הראשון הוא המשך ישיר של סיפור מדיניות הקריפטו מ-8.12.</p>
+<h3>מה חדש (10.12; release notes)</h3>
+<ul>
+<li><b>מעבר מודל בקריפטו:</b> הודעות שה-safeguards מסמנים כ-cryptanalysis מועברות אוטומטית למודל נמוך יותר (Fable 5.2 עובר ל-5.1, Opus 5.5 ל-Opus 5); האכיפה עוברת מה-API לכלי עצמו.</li>
+<li><b>חידוש workflows:</b> מקש <code>p</code> בתוך <code>/workflows</code> מריץ מחדש workflow שנכשל או נעצר, בלי להריץ מחדש סוכנים שסיימו.</li>
+<li><b>שקיפות fast mode:</b> התראה בפתיחה וב-<code>/fast</code> שמצב מהיר שואב מקרדיטים של שימוש.</li>
+<li><b>התחברות ארגונית:</b> Workforce Identity של Vertex AI ו-Microsoft Entra ID של Foundry ב-<code>/login</code>, מחליף gcloud או az לארגונים ב-Enterprise Admin Console.</li>
+<li><b>שליטה לאדמינים:</b> <code>permissions.webFetchAllowRulesSkipAsk</code> מאפשר fetch בלי שאלה לאתרים שאושרו; <code>sandbox.allowManagedExcludedCommandsOnly</code> נועל החרגות sandbox לאדמינים בלבד.</li>
+</ul>
+<h3>תיקונים ששווה לדעת</h3>
+<ul>
+<li><b>MCP:</b> שיחות שנתקעו על "Prompt is too long" כשכלים גדולים מדי; שרתי MCP שדולגו עד 15 דקות אחרי תיקון הגדרות; ותוכנית לא קשורה שלפעמים נהרגה כשהכלי עצר שרת מקומי (macOS/Linux).</li>
+<li><b>npm:</b> התקנה על Node 18/20 משכה גרסת יוני ישנה; עכשיו מגיעה הגרסה העדכנית.</li>
+<li><b>פלאגינים:</b> הסרה לאחר rename כשה-marketplace לא קריא, וכשל התקנה במחשב שמעולם לא פתח את Claude Code.</li>
+</ul>
+<p class="src">מקורות: <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.345">release notes של v2.1.345 (10.12)</a> · גרסה קטנה; v2.1.342-44 לא פורסמו</p>
+</div></details>
+<details open><summary><span class="num">04</span><span>Codex v0.176.0 ו-v0.177.0: פלאגינים של ChatGPT בענן, ושמירת מצב חי במעבר בין שיחות</span><span class="plus">+</span></summary>
+<div class="body">
+<p class="tldr">שורה תחתונה: שני שחרורים stable בתוך יומיים. v0.176.0 משנה ברירת מחדל משמעותית: בקשות אישור הולכות ישירות אליך. v0.177.0 מוסיף חיפוש פלאגינים של ChatGPT ב-Codex Cloud ושמירת מצב חי בין שיחות, side chats ומשימות.</p>
+<h3>מה חדש ב-v0.176.0 (10.12)</h3>
+<ul>
+<li><b>אישורים:</b> בקשות אישור הולכות ישירות אליך כברירת מחדל; review אוטומטי נשאר דרך <code>approvals_reviewer</code>.</li>
+<li><b>ארכיון:</b> חיפוש שיחות בארכיון מתוך Agents overview, צפייה בהיסטוריה, ושחזור ב-<code>R</code>.</li>
+<li><b>תמונות:</b> הדבקת כמה תמונות בבת אחת וצפייה ב-pager של הטרנסקריפט.</li>
+</ul>
+<h3>מה חדש ב-v0.177.0 (11.12)</h3>
+<ul>
+<li><b>פלאגינים בענן:</b> חיפוש פלאגינים מותקנים של ChatGPT ב-<code>/plugins</code> ב-Codex Cloud ואזכור שלהם בהשלמה אוטומטית.</li>
+<li><b>מצב חי:</b> מעבר בין שיחות, side chats ומשימות Command Center תוך שמירת פלט חי ומצב עורך.</li>
+<li><b>Vim:</b> מספרים כמו <code>3w</code> ו-<code>2dd</code> וצירופי <code>P</code>, <code>X</code>, <code>S</code> במצב Vim.</li>
+<li><b>טלמטריה:</b> יצוא אותות OpenTelemetry דרך ה-gateway המנוהל עם האישורים הקיימים.</li>
+<li><b>תיקונים:</b> הודעות steer שנשלחות בזמן compaction אוטומטי מגיעות לבקשה הבאה; ארגומנטים של hooks לא דולפים למטאדאטה; טווח של 5 דקות לטעינת project instructions בסביבות איטיות.</li>
+</ul>
+<p class="src">מקורות: <a href="https://github.com/openai/codex/releases/tag/rust-v0.176.0">v0.176.0 (10.12)</a> ו-<a href="https://github.com/openai/codex/releases/tag/rust-v0.177.0">v0.177.0 (11.12)</a> · v0.176.1 פורסם שעות אחרי 0.177.0 עם תיקון לא מתועד</p>
+</div></details>
+<details open><summary><span class="num">05</span><span>ZAYA1.5-8B-Diffusion: מודל קוד פתוח של 8B עם 61.1% ב-SWE-bench Verified</span><span class="plus">+</span></summary>
+<div class="body">
+<p class="tldr">שורה תחתונה: Zyphra משחררת מודל diffusion עם 8.8B פרמטרים (1.3B פעילים) שמפענח עד 2.1x מהר יותר, עם 61.1% ב-SWE-bench Verified לפי החברה, תחת Apache 2.0 עם תמיכת vLLM מיום אפס. אם המספרים יחזיקו, זו רמה חדשה למודל קוד פתוח בגודל הזה.</p>
+<h3>מה שוחרר (10.12; Zyphra)</h3>
+<ul>
+<li><b>השיטה:</b> self-speculative diffusion; אותו סט משקולות מנסח בלוק טוקנים ב-masked diffusion ומאמת אותו אוטורגרסיבית באותו forward pass, בלי לאבד את פילוג הפלט.</li>
+<li><b>הביצועים לפי החברה:</b> 61.1% ב-SWE-bench Verified, ממוצע 49.5% על 16 מבחני קוד, סוכנים וחשיבה; עוקף LFM2.5-24B-A2B ו-Nemotron 3.5 Lightning ב-SWE-bench במודלים פי 3-4 בגודל.</li>
+<li><b>מהירות:</b> על B200 אחד, כ-1,200 טוקנים לשנייה בבקשה בודדת ומעל 25,000 טוקנים לשנייה ב-128 בקשות מקבילות; פי 1.7-2.1 מהר יותר מפענוח אוטורגרסיבי באותן משקולות.</li>
+<li><b>אימון:</b> midtraining סוכנטי על קוד ברמת ריפו, RL על סשנים של SWE וטרמינל בני שעות; כולל נתונים פתוחים וסינתטיים בלבד.</li>
+<li><b>למה זה מתאים לסוכנים:</b> 17%-65% מהטוקנים בסשני סוכנים חוזרים על עצמם; המודל קולט כ-7 טוקנים ל-pass בתוך חזרות ארוכות, מול 8 מקסימום.</li>
+</ul>
+<p class="src">מקורות: <a href="https://www.zyphra.com/our-work/zaya1.5-8b-diffusion">דף השחרור (10.12)</a> · כל המספרים של Zyphra; טרם נבדקו עצמאית; הרץ על B200 אחד עם אופטימיזציה של NVIDIA</p>
+</div></details>
+</section></article></main><footer><div class="wrap">רדאר AI · מקורות וקישורים בתוך כל מהדורה. בדקו תאריך לפני פעולה על מידע שמשתנה.</div></footer></body></html>
