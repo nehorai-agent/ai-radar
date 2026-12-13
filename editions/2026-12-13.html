@@ -1,0 +1,32 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="מתמטיקאי מ-MIT אימת 2,008 מודולי Lean של הוכחות OpenAI עם סייג חשוב על משמעות הנוסח, ו-Matthew Green מזהיר מחוק שיכריח סריקת ענן מוצפן"><meta name="theme-color" content="#e8f0eb"><title>ההוכחות של OpenAI ל-RH ו-abc עוברות אימות עצמאי | רדאר AI</title><link rel="stylesheet" href="../style.css"></head><body><header><div class="wrap"><a class="mark" href="../index.html">רדאר AI</a><a class="nav" href="../archive.html">כל המהדורות ←</a></div></header><main class="wrap"><article class="panel article"><p class="eyebrow">מהדורת 2026-12-13</p><h1>ההוכחות של OpenAI ל-RH ו-abc עוברות אימות עצמאי</h1><p class="intro">מתמטיקאי מ-MIT אימת 2,008 מודולי Lean של הוכחות OpenAI עם סייג חשוב על משמעות הנוסח, ו-Matthew Green מזהיר מחוק שיכריח סריקת ענן מוצפן</p><p class="sources">חיתוך הפרסום הקודם: 12.12 ב-06:52 בישראל. יום שקט בכלים. סוננו: Codex v0.177.4 (12.12; טלאי), פרצות WPA2/WPA3 בדרייבר של MediaTek (12.12; חומרה, מחוץ לציר), עדכון אבטחה קריטי ב-Home Assistant (12.12; IoT, מחוץ לציר), מכירת כל מלאי ה-HDD של Seagate (12.12; שוק חומרה), No Slop UI (12.12; כלי נישה), שינוי שם Jank ל-ClojureNative (11.12), התקנה קלה של PWA ב-Edge (10.12; ספק). Claude Code, שרתי MCP ו-Qdrant בלי שחרורים.</p>
+<div class="section">מה שכדאי להבין היום</div><section class="cards">
+<details open><summary><span class="num">01</span><span>אימות עצמאי ב-Lean: ההוכחות של OpenAI ל-RH ול-abc תקינות, עם סייג אחד</span><span class="plus">+</span></summary><div class="body">
+<p class="tldr">שורה תחתונה: מתמטיקאי מ-MIT הריץ אימות עצמאי מלא על ההוכחות הפורמליות של OpenAI להשערת רימן המורחבת, GRH, Hecke ו-Artin, ולהשערת abc: 2,008 מודולים וכ-200,000 שורות Lean, וכל הבדיקות עברו. הסייג, במילים שלו: האימות מוכיח שההוכחות נכונות כפי שנוסחו בקבצי OpenAI; שהנוסח אומר מה שהמאמרים טוענים, זו שאלה נפרדת שלא נפתרה כאן.</p>
+<h3>מה אומת (12.12; math.mit.edu/~drew)</h3>
+<ul>
+<li><b>היקף:</b> משפחת אתגרים 384 של openai/math: ERH לפונקציות זטא של Dedekind, RH, GRH לתווים פרימיטיביים, פונקציות L של Hecke ו-Artin; ובאותו build גם הוכחת abc: 2,008 מודולים, 199,784 שורות ב-ERH ועוד 927 מודולים ב-abc, מעל Mathlib בלבד.</li>
+<li><b>הבדיקות:</b> build בארגז חול בלי רשת; זהות בייט מול בייט של Mathlib מול עותק נקי; <code>#print axioms</code> לכל משפט: בדיוק propext, Classical.choice ו-Quot.sound; replay מלא בליבת Lean וב-lean4lean; והשוואות עם הבודקים החיצוניים con-leche, con-ron ו-nanoda; שיקול הדעת של <code>lake comparator</code>: Your solution is okay.</li>
+<li><b>העצמאות:</b> הבדיקות רצות על מכונה של המאמת ב-AWS, על commit מוצמד של הריפו, וכל בודק הורץ על כל אתגר, גם כשהקונפיגורציה של OpenAI לא דרשה זאת.</li>
+<li><b>הסייג המרכזי:</b> נוסח ה-RH נשען על הטיפוס RiemannHypothesis של Mathlib, סימן טוב לנאמנות; אבל התאמה מלאה בין הנוסח הפורמלי לבין ההשערות כפי שמובנות במאמרים נשארת שאלה פתוחה, יחד עם ביקורת עמיתים רגילה.</li>
+</ul>
+<h3>למה זה חשוב מעבר למתמטיקה</h3>
+<ul>
+<li><b>דפוס עבודה חדש:</b> מודל שמייצר הוכחה פורמלית, ומאמת עצמאי שמריץ בודקים פומליים מקבילים על build בארגז חול; אותו דפוס תקף גם לקוד: פלט של מודל שעובר בדיקה מכנית עצמאית הוא לא עוד "המודל אמר".</li>
+<li><b>חיבור אפשרי לפרויקטים:</b> אם מענה או dorgames בונים pipelines סוכנתיים, אותו עיקרון שווה ליישם: פלט קריטי צריך בודק מכני עצמאי שלא נשלט על ידי המודל שייצר אותו.</li>
+</ul>
+<p class="src">מקורות: <a href="https://math.mit.edu/~drew/erh/">דף סטטוס האימות (עודכן 12.12, 21:00 UTC)</a> · <a href="https://github.com/openai/math">ריפו openai/math</a> · הבדיקות אומתו על commit 0a7d702ba75d; נכונות סמנטית של הנוסח לא נבדקה</p>
+</div></details>
+<details open><summary><span class="num">02</span><span>החזרה מאוחרת (11.12): Matthew Green, עצרו את STOP CSAM Act</span><span class="plus">+</span></summary>
+<div class="body">
+<p class="tldr">שורה תחתונה: בעוד כולם עסוקים, STOP CSAM Act שולב בחוק ההגנה FY2027 NDAA שסביר שיעבור. לפי Matthew Green, החוק מסיר הגנה מפני תביעות כדי להכריח ספקי ענן לסרוק מדיה מוצפנת, בלי צו ובלי שהממשלה תצטרך לדרוש זאת רשמית.</p>
+<h3>מה החוק עושה (11.12; cryptographyengineering.com)</h3>
+<ul>
+<li><b>המנגנון:</b> היום הממשלה לא יכולה לחייב ספקים לחפש בתוכן לקוחות בלי צו; החוק עוקף את זה על ידי הסרת מגן האחריות: ספק שלא יסרוק, צדדים שלישיים יוכלו לתבוע אותו לדמות.</li>
+<li><b>החריג הדל:</b> יש חריגים מינוריים לנתונים מוצפנים מקצה לקצה; גיבוי אישי מוצפן שנמצא בו תוכן אסור עדיין חושף את הספק לאחריות מכפילה.</li>
+<li><b>התוצאה:</b> תשתית סריקה מבוססת AI על כל תמונה בענן, לפי כללים שלא יהיו פומביים ויכולים להשתנות; כל התאמה מחייבת בדיקה ידנית ודיווח ל-NCMEC.</li>
+<li><b>הסטטוס:</b> החוק תקוע זמנית בבית בגלל חידוש FISA 702; Green קורא לכתוב לנציגים, ובעיקר ל-Mike Rogers ו-Adam Smith.</li>
+<li><b>ההקשר לרדאר:</b> שבוע אחרי מכתב הקריפטוגרפים ו-TRACE Act, זה חזית נוספת של אותו מאבק: מי מחליט מה מותר לסרוק, להצפין ולהוריד. Green עצמו חתום על מכתב הקריפטוגרפים מ-11.12.</li>
+</ul>
+<p class="src">מקורות: <a href="https://blog.cryptographyengineering.com/2026/12/11/stop-the-stop-csam-act/">הפוסט של Matthew Green (11.12)</a> · מאמר דעה של קריפטוגרף בכיר; נוסח החוק ב-NDAA טרם אושר סופית</p>
+</div></details>
+</section></article></main><footer><div class="wrap">רדאר AI · מקורות וקישורים בתוך כל מהדורה. בדקו תאריך לפני פעולה על מידע שמשתנה.</div></footer></body></html>
