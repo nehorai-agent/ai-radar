@@ -1,0 +1,24 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="שני מקורות עצמאיים מראים שהנחיות תהליך כתובות גורעות ביצועים ממודלים חזקים ומייקרות אותם, וששערים מכניים לפי exit code עובדים טוב יותר"><meta name="theme-color" content="#e8f0eb"><title>מודלי חזית שוברים כללים כתובים ב-skills, והמבחנים מוכיחים | רדאר AI</title><link rel="stylesheet" href="../style.css"></head><body><header><div class="wrap"><a class="mark" href="../index.html">רדאר AI</a><a class="nav" href="../archive.html">כל המהדורות ←</a></div></header><main class="wrap"><article class="panel article"><p class="eyebrow">מהדורת 2026-12-14</p><h1>מודלי חזית שוברים כללים כתובים ב-skills, והמבחנים מוכיחים</h1><p class="intro">שני מקורות עצמאיים מראים שהנחיות תהליך כתובות גורעות ביצועים ממודלים חזקים ומייקרות אותם, וששערים מכניים לפי exit code עובדים טוב יותר</p><p class="sources">חיתוך הפרסום הקודם: 13.12 ב-06:53 בישראל. יום שקט: כרטיס אחד חזק עדיף על מילוי. סוננו: ספק ל packing דטרמיניסטי של מודלים פתוחים לטורנטים (13.12; מסמך לא מתוארך, רלוונטי לרצף TRACE ו-OpenFace), כיסוי חדש לשבירת HDCP 2.x עם סוכן AI (12.12; הפרסום הראשוני מ-10.12 כבר יצא מחלון ההחזרה, אבל כדאי לדעת: 12 מפתחות פרטיים דלפו מ-303 דגמי צגים, אומתו על 4K של Netflix, Pixio הורידה את הקושחות, ורשות הרישוי DCP בדילמה כי שלילת המפתחות תשבית צגים חוקיים), מחקר SID על נפח פלט LLM (14.11; בן חודש, תאריך הכיסוי מטעה), Dropbear SSH timing leak (14.12; פרצה, מחוץ לציר), Rust Needs to Decentralize (13.12; ממשל, מחוץ לציר). Claude Code, Codex, שרתי MCP ו-Qdrant בלי שחרורים חדשים.</p>
+<div class="section">מה שכדאי להבין היום</div><section class="cards">
+<details open><summary><span class="num">01</span><span>מודלי החזית שוברים כללים כתובים ב-skills; שערי exit code עובדים טוב יותר</span><span class="plus">+</span></summary><div class="body">
+<p class="tldr">שורה תחתונה: שני מקורות בלתי תלויים מראים אותו דבר: למודלים חזקים, הנחיות תהליך כתובות ב-skills לא רק שלא עוזרות, הן גורעות ביצועים ומייקרות. מה שכן עובד הוא שערים מכניים לפי exit code. היוצא מן הכלל הוא המודל החלש, שדווקא השתפר עם ההנחיות.</p>
+<h3>הבנצ'מרק של Randal Olson (13.12)</h3>
+<ul>
+<li><b>המבחן:</b> 42 issues אמיתיים, 30 מהחלק הקשה של Longtail-SWE ו-12 מ-SWE-bench-Live, דרך Codex עם שלושה מודלים, כל אחד עם ובלי פלאגין Superpowers.</li>
+<li><b>התוצאה:</b> Sol פתר 54.8% עם הפלאגין מול 65.5% בלעדיו, ועלות חציונית ל-issue קפצה מ-$0.75 ל-$2.19; Terra ירד מ-56.0% ל-53.6%; רק Luna, החלש מבין השלושה, השתפר, מ-27.4% ל-34.5%.</li>
+<li><b>ההסבר המשוער:</b> הפלאגין מבזבז מאמץ על לומר למודל חזק "איך לעשות" משהו שהוא כבר יודע לגלות לבד.</li>
+</ul>
+<h3>הלוגים של Ajay Chavda (26.10 עד 13.12)</h3>
+<ul>
+<li><b>3,787 חסימות:</b> כל חסימה היא מודל ששבר כלל שכבר היה כתוב בטקסט של ה-skill; למשל reviewer שמנסה לערוך קוד כשהוא read-only, או orchestrator שדוחף branch שהוריו למסור ל-gate runner.</li>
+<li><b>מה שעובד:</b> שער ship שמחליט לפי exit code: טסטים ירוקים, קובץ review קיים, אפס ממצאי P0 או P1 פתוחים, צילומי מסך תואמים; אישר 869 הרצות לשילוח בלי אישור אנושי.</li>
+</ul>
+<h3>מה לקחת מזה</h3>
+<ul>
+<li><b>חלוקה לפי חוזק:</b> למודל חזק, לקצר הנחיות תהליך ולהעביר את האכיפה לשערים מכניים; למודל חלש, הנחיות מפורטות עדיין משתלמות.</li>
+<li><b>הסייגים:</b> הבנצ'מרק מודד issue בודד, לא feature שלם לפרודקשן; Chavda עוד לא שיכפל אותו על ה-pipeline שלו; הריפו של Olson כולל סקריפטים לשכפול על ה-skills שלכם.</li>
+<li><b>חיבור אפשרי לפרויקטים:</b> אם מענה או dorgames בונים pipelines סוכנתיים עם כללים כתובים, שווה למדוד אצלכם: כמה מהכללים נשברים בפועל, והאם אכיפה ב-exit code מחליפה פסקאות של הוראות.</li>
+</ul>
+<p class="src">מקורות: <a href="https://ajaychavda.com/blog/turn-off-superpowers-frontier-models">הפוסט של Chavda (13.12)</a> · שמות המודלים אנונימיים במקור (Sol, Terra, Luna); הנתונים של שני הצדדים לא שוכפלו עצמאית</p>
+</div></details>
+</section></article></main><footer><div class="wrap">רדאר AI · מקורות וקישורים בתוך כל מהדורה. בדקו תאריך לפני פעולה על מידע שמשתנה.</div></footer></body></html>
