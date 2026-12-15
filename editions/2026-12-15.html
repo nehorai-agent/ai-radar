@@ -1,0 +1,74 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="OpenAI וגוגל משיקות סוכנים מפעילים באותו יום, HCP Terraform חוזר אחרי חמישה ימים עם הפעלה מחדש ידנית, DeepSeek מתעדכן על NVIDIA ו-Ascend, ו-Claude Code עם תוספות שימושיות"><meta name="theme-color" content="#e8f0eb"><title>OpenAI משיקה Skydive: שליטה במחשב בסטרימינג חי | רדאר AI</title><link rel="stylesheet" href="../style.css"></head><body><header><div class="wrap"><a class="mark" href="../index.html">רדאר AI</a><a class="nav" href="../archive.html">כל המהדורות ←</a></div></header><main class="wrap"><article class="panel article"><p class="eyebrow">מהדורת 2026-12-15</p><h1>OpenAI משיקה Skydive: שליטה במחשב בסטרימינג חי</h1><p class="intro">OpenAI וגוגל משיקות סוכנים מפעילים באותו יום, HCP Terraform חוזר אחרי חמישה ימים עם הפעלה מחדש ידנית, DeepSeek מתעדכן על NVIDIA ו-Ascend, ו-Claude Code עם תוספות שימושיות</p><p class="sources">חיתוך הפרסום הקודם: 14.12 ב-06:52 בישראל. סוננו: הבדיקות העצמאיות של Simon Willison ל-Astra בווידאו ותלת ממד (13.12; בלוג, המשך לכרטיס מ-12.12), Grad, סטאק פתוח ל-post training (14.12; Show HN מוקדם), קריאת הקשות מקלדת מחיישן התנועה של MacBook (14.12; מחקר אבטחה, מחוץ לציר), Kryptos Logic ו-Predator (14.12; תחקיר, מחוץ לציר), הפריצה למשרד האוצר הצרפתי (14.12; מחוץ לציר), תקלת Microsoft 365 (14.12; סטטוס ספק), GPUI Kit 1.0 (14.12; ספריית UI, נישה). Codex באלפאות 0.178 ו-0.179 בלבד; שרתי MCP ו-Qdrant בלי שחרורים.</p>
+<div class="section">מה שכדאי להבין היום</div><section class="cards">
+<details open><summary><span class="num">01</span><span>OpenAI משיקה Skydive: הפעלת המחשב בסטרימינג חי, לפי החברה פי 17 מהר יותר</span><span class="plus">+</span></summary><div class="body">
+<p class="tldr">שורה תחתונה: במקום לולאת צילומי מסך, Skydive מזרים וידאו חי של שולחן העבודה למודל ומקבל פקודות בקול ובטקסט. לפי OpenAI זה מהיר פי 17 עד 26 מ-computer use הקיים, וב-OSWorld 2.1 משימות הושלמו בכדקה שתיים במקום 11. המספרים של הספק; הכיוון עצמו, מצילום לשידור חי, הוא השינוי האמיתי.</p>
+<h3>מה שוחרר (14.12; openai.com)</h3>
+<ul>
+<li><b>המוצר:</b> ממשק הפעלת מחשב באפליקציית ChatGPT ל-macOS; המודל רואה את המסך ברציפות, גם בזמן שפעולות רצות, ומצייר הערות על המסך; הפסקה מיידית ב-Esc כפול, ותנועת עכבר שלך תמיד גוברת.</li>
+<li><b>המספרים לפי OpenAI:</b> זמן תגובה מהיר פי 17 ב-Default ופי 26 ב-Fastest מול GPT-6.1 Terra ב-computer use הקיים; ב-OSWorld 2.1 דיוק דומה אבל כדקה שתיים למשימה מול 11 דקות; חציון אנושי 1.6 שעות.</li>
+<li><b>זמינות:</b> Pro מחוץ ל-EEA, בריטניה ושוויץ, ו-Business Premium גלובלית; שואב ממכסות ChatGPT ו-Codex, למשל Pro 100 מספיק ל-5 שעות בשבוע.</li>
+<li><b>פרטיות ובטיחות:</b> לפי החברה, וידאו ואודיו לא נשמרים; תמליל, סיכום טקסטואלי של המסך ורישום פעולות נשמרים רק אם בדיקת בטיחות סימנה חשד; עצירה לאישור לפני שליחת הודעה או מחיקה.</li>
+<li><b>הקשר לרדאר:</b> תפיסת התנועה והקול של Astra מ-12.12 מקבלת כאן צורת מוצר; שידור חי הוא גם מה שמאפשר לסוכן להבין זמן, לא רק מצב.</li>
+</ul>
+<p class="src">מקורות: <a href="https://openai.com/index/meet-skydive/">ההודעה של OpenAI (14.12)</a> · כל מספרי הביצועים של הספק; טרם נמדד עצמאית</p>
+</div></details>
+<details open><summary><span class="num">02</span><span>גוגל עונה: Gemini Agent, שיחה אחת רציפה שמנהלת את היום ברקע</span><span class="plus">+</span></summary>
+<div class="body">
+<p class="tldr">שורה תחתונה: באותו יום ש-OpenAI משתלטת על שולחן העבודה, גוגל משיקה סוכן שחי בתוך החשבון: תדריך בוקר מ-Gmail ויומן, משימות רקע, שיחות טלפון לעסקים, ותשלום ב-Google Pay. בחינם, ובתחילה בארבע מדינות בלבד.</p>
+<h3>מה הוצג (14.12; gemini.google)</h3>
+<ul>
+<li><b>המודל:</b> שיחה אחת רציפה שבתוכה שאלות, תוכניות ומשימות רקע; אפשר לנתק ולתת ל-Gemini לסיים, ולעקוב ולהתערב בכל רגע.</li>
+<li><b>פרואקטיבי:</b> תדריך בוקר מהיומן ומהמייל, ושקט שאר היום חוץ מדברים שחשובים: קונפליקט ביומן, חשבון שלא שולם, מייל דחוף.</li>
+<li><b>פעולות:</b> חיבור מובנה ל-Gmail, יומן ו-Drive; בארה"ב, קנדה ואוסטרליה גם שיחות לעסקים מקומיים; בארה"ב צ'ק אאוט עם Google Pay.</li>
+<li><b>גבולות:</b> Gemini תמיד מבקש אישור לפני שליחה, עריכת יומן, הזמנה או תשלום; בחינם, 18+, חשבונות אישיים בארה"ב, קנדה, אוסטרליה ודרום קוריאה; הדף עדיין מסומן coming soon.</li>
+<li><b>חיבור אפשרי לפרויקטים:</b> אם מענה או Podcasto בנויים על Google Workspace, התדריך הפרואקטיבי ומשימות הרקע יכולים להחליף אוטומציות ידניות, ברגע שהמוצר מגיע לאזור שלכם.</li>
+</ul>
+<p class="src">מקורות: <a href="https://gemini.google/overview/agent/">דף המוצר של גוגל (עלה 14.12)</a> · הדף לא מתוארך ומסומן coming soon; הזמינות המדויקת עוד לא אומתה</p>
+</div></details>
+<details open><summary><span class="num">03</span><span>HCP Terraform חוזר היום, אבל כל לקוח יצטרך להפעיל מחדש בעצמו</span><span class="plus">+</span></summary>
+<div class="body">
+<p class="tldr">שורה תחתונה: אחרי חמישה ימים מושעים, HashiCorp מכוונת להחזיר את HCP Terraform עד 20:00 ניו יורק ב-14.12, עם מנגנון חדש שמחייב כל לקוח להפעיל מחדש את ה-tenant שלו בעצמו. זו הבחירה הנכונה אחרי פרצה: שום run לא ירוץ בלי שהבעלים אישר.</p>
+<h3>המצב (14.12; status.hashicorp.com)</h3>
+<ul>
+<li><b>החזרה:</b> החברה מתכוננת לשחזור השירות; ההערכה היא חזרה עד 8 בערב Eastern ב-14.12.</li>
+<li><b>המנגנון החדש:</b> פיצ'ר שידרוש מלקוחות להפעיל מחדש פעולות עבור ה-tenant שלהם, כדי לחדש פעילות בשליטתם ובשיקול דעתם.</li>
+<li><b>עוד תקלות:</b> ירידת ביצועים של שלושה ימים ב-HCP Vault Dedicated, אין אפשרות לשחזר מגיבויים, ליצור או להרחיב קלאסטרים או לשדרג; ותקלה ב-HCP Infragraph שמונעת תזמון snapshots חדשים.</li>
+<li><b>הרקע:</b> השירות הושעה ב-9.12 אחרי שזוהתה גישה בלתי מורשית בתוך הסביבה; לפי דיווח מ-11.12, מנכ"ל IBM ויתר על תקשורת פומבית; עדיין לא פורסמו הודעות פגיעה ללקוחות.</li>
+<li><b>חיבור אפשרי לפרויקטים:</b> אם מענה או dorgames מנהלים state ב-HCP Terraform, החזרה היא הרגע לרוטציית סודות לפני הפעלה מחדש, לא אחריה.</li>
+</ul>
+<p class="src">מקורות: <a href="https://status.hashicorp.com">דף הסטטוס של HashiCorp (נבדק 15.12 בבוקר)</a> · ההערכה היא של החברה ועשויה להשתנות; דיווח ה-IBM עדיין ממקור יחיד</p>
+</div></details>
+<details open><summary><span class="num">04</span><span>DeepSeek V4.1 Flash 1214: אומן משותפת על NVIDIA ו-Ascend, עם computer use מובנה</span><span class="plus">+</span></summary>
+<div class="body">
+<p class="tldr">שורה תחתונה: עדכון משמעותי לדגל הקטן של DeepSeek, אומן בשיתוף GPU של NVIDIA ו-Ascend 950DT של Huawei, פרט גיאופוליטי בפני עצמו. לפי החברה: 61.1 ב-Terminal Bench 4.1 ויכולת הפעלת מחשב עצמאית דרך Harness, Codex, Claude Code ו-OpenCode, באותו מחיר.</p>
+<h3>מה עודכן (14.12; api-docs.deepseek.com)</h3>
+<ul>
+<li><b>האימון:</b> אומן במשותף על GPU של NVIDIA ועל Ascend 950DT; האתר וה-API כבר מוגרים לגרסה החדשה דרך <code>deepseek-flash</code>, מחיר ללא שינוי.</li>
+<li><b>המספרים לפי החברה:</b> Terminal Bench 4.1: 61.1; TB Science 0.1: 46.5; OSWorld 2.1: 83.3 על תת קבוצה לא מקוונת של 82 שאלות; ציון ה-coding agent נמדד דרך מסגרת Claude Code.</li>
+<li><b>מהירות:</b> קריאות כלים מקביליות מקצרות את זמן ההמתנה לתוצאות ואת זמן המשימה הקצה לקצה, באורך פלט דומה לקודם.</li>
+<li><b>Computer use:</b> שליטה עצמאית במחשב למשימות ארוכות דרך DeepSeek Harness, Codex, Claude Code ו-OpenCode, ועם backend-ים של DSH CUA, Trycua ו-Codex CUA.</li>
+<li><b>עוד:</b> בניית פרויקט שלם מאפס, כולל תלת ממד ושחזור סצנות וידאו, וכתיבת אופרטורים ותשתיות לאימון עצמי.</li>
+</ul>
+<p class="src">מקורות: <a href="https://api-docs.deepseek.com/zh-cn/updates/">יומן העדכונים של DeepSeek (14.12)</a> · כל המספרים של הספק וטרם נבדקו עצמאית; THU-ResearchMath הוא מבחן פרטי של 65 שאלות</p>
+</div></details>
+<details open><summary><span class="num">05</span><span>Claude Code v2.1.347: אישור מהיר לחסימות auto mode, ו-skills משרתי MCP</span><span class="plus">+</span></summary>
+<div class="body">
+<p class="tldr">שורה תחתונה: שחרור עם שלוש תוספות שימושיות: prompt לאפשר פעולה ש-auto mode חסם, בדיקת rm שמסרבת למחוק את הבית או הדיסק, ו-skills משרתי MCP בעננים. ועוד תיקון שמוכיח נקודה מהכרטיס של אתמול: subagents לא יכולו לכתוב קבצי md בשמות report, summary, findings או analysis.</p>
+<h3>מה חדש (14.12; release notes)</h3>
+<ul>
+<li><b>אישור חסימות:</b> כש-auto mode חוסם והכלי עוצר, מופיע prompt לאפשר: <code>ctrl+x y</code> לתמיד או <code>ctrl+x o</code> לפעם אחת.</li>
+<li><b>מגן rm:</b> בדיקה ב-macOS, Linux ו-WSL שמסרבת למחוק את תיקיית הבית, את הדיסק או תיקיית מערכת עליונה, גם בתוך סקריפט.</li>
+<li><b>eval-builder:</b> <code>/eval-builder</code> בבטא בודק את <code>/code-review</code> על ה-PRs הקודמים שלך ובודק אם שינוי REVIEW.md עוזר.</li>
+<li><b>MCP:</b> skills משרתי MCP בבטא על Bedrock, Vertex ו-Foundry; MCP tasks, קריאות ארוכות, ב-forks וב-subagents ב-VS Code וב-Desktop.</li>
+<li><b>ארגוני:</b> התחברות דרך device management עם <code>inferenceIdpOidc</code> בלי סקריפט apiKeyHelper; התראה שבוע לפני שחתימת Enterprise פגה.</li>
+</ul>
+<h3>תיקונים בולטים</h3>
+<ul>
+<li><b>auto mode:</b> לא מתעלם יותר ממה שאתה אומר לסוכן שרץ, כשאתה דוחה prompt, ובמענה לשאלות של Claude מאחורי gateway.</li>
+<li><b>WebFetch:</b> כללי allow מכסים גם עמודים שסוכן משני קורא; בעבר כל אחד נבדק בנפרד או נכשל ב-<code>claude -p</code>.</li>
+<li><b>שמות קבצים:</b> subagents חוזרים לכתוב קבצי md בשמות report, summary, findings ו-analysis; הבאג חסם אותם בדיוק בקבצי התוצר שלהם.</li>
+<li><b>מחירים:</b> <code>$20</code> ב-skills לא נדרס יותר על ידי ארגומנטים; <code>$N</code> הוא ספרה אחת, ו-<code>$ARGUMENTS[10]</code> לארגומנטים מאוחרים.</li>
+</ul>
+<p class="src">מקורות: <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.347">release notes של v2.1.347 (14.12)</a> · חלק מהתכונות בבטא או ב-rollout הדרגתי</p>
+</div></details>
+</section></article></main><footer><div class="wrap">רדאר AI · מקורות וקישורים בתוך כל מהדורה. בדקו תאריך לפני פעולה על מידע שמשתנה.</div></footer></body></html>
