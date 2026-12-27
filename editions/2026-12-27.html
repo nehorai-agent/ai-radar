@@ -1,0 +1,88 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="LobeHub 2.3.12 חושפת את סביבת העבודה שלה כשרת MCP בכתובת /mcp, עם מפתח API או OAuth. גם במהדורה: Qwen Code משנה איך סקילים נטענים, וה־Inspector מתחיל לייבא שרתים מכרטיס."><meta name="theme-color" content="#e8f0eb"><title>האפליקציה שלכם הופכת לשרת MCP | רדאר AI</title><link rel="stylesheet" href="../style.css"></head><body><header><div class="wrap"><a class="mark" href="../index.html">רדאר AI</a><a class="nav" href="../archive.html">כל המהדורות ←</a></div></header><main class="wrap"><article class="panel article"><p class="eyebrow">מהדורת 2026-12-27</p><h1>האפליקציה שלכם הופכת לשרת MCP</h1><p class="intro">LobeHub 2.3.12 חושפת את סביבת העבודה שלה כשרת MCP בכתובת /mcp, עם מפתח API או OAuth. גם במהדורה: Qwen Code משנה איך סקילים נטענים, וה־Inspector מתחיל לייבא שרתים מכרטיס.</p><p class="src">חיתוך קודם: 26.12 ב־06:37, שעון ישראל. נבדקו גם Codex 0.181 (אלות בלי הערות), T3 Code nightly, deepagents 0.7.57, crewAI 1.15.55, langchain-core 1.9.7, opencode native preview ו־MCP registry: כולם תיקוני patch או תצורה מוקדמת, ולא נכנסו.</p>
+<div class="section">מה שכדאי להבין היום</div>
+<section class="cards">
+<details open>
+<summary><span class="num">01</span><span>האפליקציה שלכם הופכת לשרת MCP</span><span class="plus">+</span></summary>
+<div class="body">
+<p class="tldr">שורה תחתונה: LobeHub 2.3.12 חושפת את סביבת העבודה שלה כשרת MCP בכתובת /mcp, עם מפתח API או OAuth. זו אותה תנועה שעשיתם ב־Podcasto, ועכשיו אפשר להשוות.</p>
+<h3>מה השתנה</h3>
+<ul>
+<li><b>השרת:</b> לקוח MCP מתחבר לפריסה בכתובת <code>/mcp</code>, עם מפתח API, או בכניסה של משתמש דרך OAuth.</li>
+<li><b>מה אפשר לעשות דרכו:</b> לרשום ולהריץ סוכנים, ולקרוא טופיקים, הודעות, קבצים וספריות. קריאת קבצים היא גישה למה שהסביבה יודעת, והרצת סוכן היא פעולה, לא שליפה.</li>
+<li><b>הגרסה:</b> 2.3.12 מ־26.12, עם 369 PR־ים ו־11 תורמים מאז 2.3.11.</li>
+</ul>
+<h3>מה עוד באותה גרסה</h3>
+<ul>
+<li><b>מסגרת:</b> Next.js הוסר והאפליקציה מוגשת משרת Hono.</li>
+<li><b>סקילים:</b> כל כתיבה לספרייה מפרסמת גרסה, נשמרות 100 הגרסאות האחרונות, והקבצים לא מועתקים יותר בכל גרסה.</li>
+<li><b>זיכרון:</b> הוספה, עדכון והסרה של זיכרונות הקשר, העדפה ופעילות, ותקרה אחת לתוצאת חיפוש לכל עניין.</li>
+<li><b>שורת פקודה:</b> <code>lh skill push</code>, ‏<code>pull</code> ו־<code>sync</code> מסנכרנים תיקיות סקילים עם הספרייה.</li>
+</ul>
+<h3>מה לבדוק</h3>
+<ul>
+<li><b>בלי מספרים:</b> אין בהערות ביצועים, זמן תגובה או צריכת טוקנים לנתיב ה־MCP.</li>
+<li><b>גבול האמון:</b> מסלול ה־OAuth נותן ללקוח חיצוני לפעול בשם משתמש. שווה להחליט מראש אילו סוכנים מותר להריץ דרך הכתובת הזו.</li>
+</ul>
+<h3>איפה זה שימושי</h3>
+<ul>
+<li><b>ב־Podcasto:</b> אתם כבר חושפים שרת MCP משלכם, עם טוקנים מסוג <code>pk_</code> והרשאות לכל טוקן. ההשוואה כאן היא מסלול ה־OAuth לצד מפתח: מי מתחבר, בשם מי, ואיך מבטלים גישה.</li>
+</ul>
+<p class="src">מקור: <a href="https://github.com/lobehub/lobehub/releases/tag/v2.3.12">הערות הגרסה 2.3.12</a></p>
+</div>
+</details>
+<details>
+<summary><span class="num">02</span><span>Qwen Code משנה איך סקילים נטענים</span><span class="plus">+</span></summary>
+<div class="body">
+<p class="tldr">שורה תחתונה: Qwen Code 0.32 משנה את ברירת המחדל של סקילים ומעבירה אישורים להוק. אם מריצים אותו בשרת, שתי הנקודות נוגעות לכם.</p>
+<h3>מה השתנה</h3>
+<ul>
+<li><b>סקילים:</b> ‏<code>serve</code> לא מעתיק יותר סקילים בכל תור. הם רצים מהנתיבים המותקנים, וזה משמר ייבוא יחסי ואת גילוי הסקילים, ההרשאות וההוקים הרגילים.</li>
+<li><b>שינוי שובר:</b> זו התנהגות חדשה ללא דגל חזרה, ולכן סקיל שהסתמך על העתקה צריך בדיקה לפני עדכון.</li>
+</ul>
+<h3>אישורים בהוק</h3>
+<ul>
+<li><b>מה נוסף:</b> בריצה חד־פעמית, קריאת כלי שצריכה אישור מוצעת קודם להוק <code>PermissionRequest</code>.</li>
+<li><b>מה ההוק יכול:</b> לאשר, לסרב, או להשאיר את הקריאה מסורבת. זה מאפשר מדיניות באוטומציה בלי לענות ידנית לכל קריאה.</li>
+</ul>
+<h3>עוד שניים</h3>
+<ul>
+<li><b>מפתחות מחוץ למכולות:</b> סקירת PR־ים מפורקים חיצוניים עוברת דרך פרוקסי בצד המארח, בלי להזריק מפתחות API אמיתיים לתוך מכולות לא מהימנות.</li>
+<li><b>העברת סשנים:</b> ‏<code>serve</code> שולח חבילות סשן ומשחזר קבלות העברה.</li>
+</ul>
+<h3>איפה זה שימושי</h3>
+<ul>
+<li><b>בדור ובמענה:</b> הדפוס של הוק שאישור עובר דרכו מתאים לכל ריצה לא אינטראקטיבית. הכלל: המדיניות נבדקת לפני שהכלי רץ, לא בדיעבד בלוג.</li>
+</ul>
+<p class="src">מקור: <a href="https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0">הערות הגרסה 0.32.0</a></p>
+</div>
+</details>
+<details>
+<summary><span class="num">03</span><span>ה־Inspector מתחיל לייבא שרתים מכרטיס</span><span class="plus">+</span></summary>
+<div class="body">
+<p class="tldr">שורה תחתונה: גרסה 2.21.0 מוסיפה ייבוא שרת מ־Server Card או מ־AI Catalog, ומתקנת שלוש בעיות אבטחה.</p>
+<h3>מה זה כרטיס שרת</h3>
+<ul>
+<li><b>הרעיון:</b> הרחבת גילוי של MCP, שבה שרת מרוחק מפרסם מסמך מטא־דאטה סטטי: שם, גרסה, תיאור, נקודות קצה ופרמטרים.</li>
+<li><b>איפה מפרסמים:</b> בכתובת <code>&lt;streamable-http-url&gt;/server-card</code> או בכל URI פנוי, וקטלוג יכול לקשר לכמה כרטיסים.</li>
+<li><b>מה נוסף במפקח:</b> ייבוא שרת מכתובת כרטיס או מקטלוג, עם מודול משותף ו־SDK, ובדיקות עם כרטיס לדוגמה.</li>
+</ul>
+<h3>שלושת התיקונים</h3>
+<ul>
+<li><b>פוקוס מקלדת:</b> אפליקציית MCP לא יכולה יותר לקחת את המקלדת מהמפקח. אפליקציה שעושה זאת נסגרת, ומוצעת אפשרות לפתוח אותה מחדש (GHSA-xxr8-v7rm-cqp9).</li>
+<li><b>כתובות חסומות:</b> הבדיקה מכסה עכשיו גם צורות IPv6 שמטמיעות כתובת IPv4 חסומה (GHSA-2qr3-gwqx-23xc).</li>
+<li><b>הורדות:</b> חלון הורדה נסגר כשהדף של אפליקציה עם מקור נפרד נעלם (GHSA-pm8r-w6jq-59hg).</li>
+</ul>
+<h3>מה לבדוק</h3>
+<ul>
+<li><b>זה לא אותו קו:</b> אתמול עדכנו את קו v1 (1.0.10). זו הגרסה של קו v2, עם תיקונים אחרים.</li>
+<li><b>עוד בה:</b> מעבר ל־Hono 5 ועדכון ל־SDK של TypeScript 2.6.0.</li>
+</ul>
+<h3>איפה זה שימושי</h3>
+<ul>
+<li><b>ב־Podcasto:</b> אם השרת שלכם יפרסם כרטיס, סוכן אחר יוכל לגלות את נקודת הקצה בלי שתשלחו לו כתובת. זה החלק שחסר היום בכל חיבור MCP ידני.</li>
+</ul>
+<p class="src">מקור: <a href="https://github.com/modelcontextprotocol/inspector/releases/tag/2.21.0">הערות הגרסה 2.21.0</a> · <a href="https://modelcontextprotocol.io/seps/2127-mcp-server-cards">מפרט Server Cards</a></p>
+</div>
+</details>
+</section>
+</article></main><footer><div class="wrap">רדאר AI · מקורות וקישורים בתוך כל מהדורה. בדקו תאריך לפני פעולה על מידע שמשתנה.</div></footer></body></html>
