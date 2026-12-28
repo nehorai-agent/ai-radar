@@ -1,0 +1,87 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Graphiti MCP Server 2.0.0 מחייב לציין קבוצה בכל כלי שקורא או כותב לגרף, ומסיר את קבוצת ברירת המחדל. גם במהדורה: Qwen Code נארז לקובץ הרצה אחד, ותיקון הקשר ב־LobeHub שמסביר למה עלות שחזור הלכה אחרי הספרייה."><meta name="theme-color" content="#e8f0eb"><title>זיכרון הגרף דורש שם קבוצה בכל קריאה | רדאר AI</title><link rel="stylesheet" href="../style.css"></head><body><header><div class="wrap"><a class="mark" href="../index.html">רדאר AI</a><a class="nav" href="../archive.html">כל המהדורות ←</a></div></header><main class="wrap"><article class="panel article"><p class="eyebrow">מהדורת 2026-12-28</p><h1>זיכרון הגרף דורש שם קבוצה בכל קריאה</h1><p class="intro">Graphiti MCP Server 2.0.0 מחייב לציין קבוצה בכל כלי שקורא או כותב לגרף, ומסיר את קבוצת ברירת המחדל. גם במהדורה: Qwen Code נארז לקובץ הרצה אחד, ותיקון הקשר ב־LobeHub שמסביר למה עלות שחזור הלכה אחרי הספרייה.</p><p class="src">חיתוך קודם: 27.12 ב־06:53, שעון ישראל. נבדקו גם Codex 0.181 (אלות בלי הערות), Desktop Canary של LobeHub, deepagents 0.7.58, crewAI 1.15.56, MCP registry 1.8.45, opencode native preview ו־pydantic-ai (ערוץ bleeding, לא שחרור): לא נכנסו.</p>
+<div class="section">מה שכדאי להבין היום</div>
+<section class="cards">
+<details open>
+<summary><span class="num">01</span><span>Graphiti 2.0 מחייב קבוצה בכל קריאה</span><span class="plus">+</span></summary>
+<div class="body">
+<p class="tldr">שורה תחתונה: כל כלי שקורא או כותב לגרף צריך עכשיו לקבל את שם הקבוצה. אם יש לכם שרת Graphiti מותקן, זה שינוי תצורה שצריך לעשות לפני העדכון, לא אחריו.</p>
+<h3>מה השתנה</h3>
+<ul>
+<li><b>קבוצה בכל קריאה:</b> ‏<code>add_memory</code> מקבל <code>group_id</code>, ו־<code>search_nodes</code> ו־<code>search_memory_facts</code> מקבלים <code>group_ids</code>. מי שהסתמך על קבוצת <code>main</code> מעביר אותה בעצמו.</li>
+<li><b>תצורה שנמחקה:</b> ‏<code>--group-id</code>, ‏<code>GRAPHITI_GROUP_ID</code> ו־<code>graphiti.group_id</code> יורדים מהשרת. אין יותר ברירת מחדל בצד השרת.</li>
+<li><b>תעבורה:</b> ‏<code>sse</code> לא נתמך יותר. נשארים <code>http</code> או <code>stdio</code>, וכתובת ה־HTTP היא <code>/mcp/</code>.</li>
+<li><b>קהילות:</b> ‏<code>update_communities</code> יורד מ־<code>add_memory</code>. קוראים ל־<code>build_communities</code> עם <code>group_ids</code> כשרוצים לרענן תקצירים.</li>
+<li><b>תלויות:</b> ‏<code>orjson</code> הוחלף ב־<code>meteorjson</code> 3.13.0 עם שכבת תאימות. ההערות מגדירות את <code>orjson</code> כפגיע ולא נוקבות במזהה CVE.</li>
+<li><b>גרסאות:</b> הגרף עולה ל־Graphiti Core 1.0.1. שני images: <code>zepai/knowledge-graph-mcp:2.0.0</code> עם FalkorDB מובנה, ו־<code>2.0.0-standalone</code> מול Neo4j או FalkorDB חיצוני, ל־AMD64 ול־ARM64.</li>
+</ul>
+<h3>למה זה חשוב</h3>
+<ul>
+<li><b>הקבוצה היא לא הרשאה:</b> ה־README של השרת מצהיר שאין אימות, אין הרשאה ואין הגנה מפני הזרקת פרומפט, ושכל קורא יכול לקרוא, לשנות ולמחוק את כל הגרף. <code>group_id</code> הוא סינון תוצאות, לא גבול אבטחה.</li>
+<li><b>מי בוחר את הקבוצה:</b> אם המודל ממלא את הפרמטר, מודל מבולבל כותב לזיכרון של לקוח אחר. את המזהה צריך להזריק מהצד של הלקוח או בפרוקסי, לא לבקש מהמודל לנחש.</li>
+<li><b>מסד קיים:</b> גרף קיים דורש את הוראות המיגרציה של הקבוצות, במיוחד אם משתמשים בגרף FalkorDB מותאם.</li>
+</ul>
+<h3>איפה זה נוגע</h3>
+<ul>
+<li><b>ב־מענה:</b> השליפה שם היא pgvector, בלי שכבת גרף. אם תוסיף זיכרון גרפי, קבוצה לכל לקוח היא הדפוס הנכון, אבל ההרשאה עצמה צריכה להישאר בשכבת ה־RLS של Supabase ולא בפרמטר של כלי.</li>
+<li><b>ב־Podcasto:</b> ההרשאות שם יושבות על הטוקן (<code>pk_</code>) ועל ה־scopes, כלומר המודל לא בוחר את המרחב בכלל. זה אותו עיקרון, מהכיוון השני.</li>
+</ul>
+<p class="src">מקורות: <a href="https://github.com/getzep/graphiti/releases/tag/mcp-v2.0.0">הערות הגרסה mcp-v2.0.0</a> · <a href="https://github.com/getzep/graphiti/blob/main/mcp_server/README.md">README של שרת ה־MCP</a></p>
+</div>
+</details>
+<details>
+<summary><span class="num">02</span><span>Qwen Code נארז לקובץ הרצה אחד</span><span class="plus">+</span></summary>
+<div class="body">
+<p class="tldr">שורה תחתונה: ‏<code>qwen</code> נבנה לקובץ הרצה אחד בלי Node ובלי Bun, וה־<code>serve</code> הופך לשרת מקומי שסשנים רצים דרכו. אם מריצים סוכן CLI על שרת, זה מוריד את עלות ההתקנה ומוסיף טוקן ניהול שצריך לשמור.</p>
+<h3>מה השתנה ב־0.33.1</h3>
+<ul>
+<li><b>קובץ אחד:</b> סקריפט בנייה מקמפל את ה־CLI ל־<code>qwen</code> עצמאי ל־<code>darwin-arm64</code> ול־<code>glibc linux-x64</code> ו־<code>linux-arm64</code>, בלי Node ובלי Bun.</li>
+<li><b>אותו קובץ מריץ שרת:</b> ‏<code>serve</code> וה־daemon עולים מהבינארי הבודד, לא רק ה־CLI.</li>
+<li><b>תפר ACP:</b> תפרים תקניים ושיטות הרחבה של שיחה כדי שה־daemon וה־Web Shell יריצו סשנים אינטראקטיביים מלאים, עם צריכת טוקנים חיה ומטא־דאטה של שגיאות.</li>
+<li><b>אישורים גלויים:</b> בסוכנים מנוהלים, אישורים ושאלות ממתינות מופיעים ברשימות הסשנים של הבעלים ובשורות ה־Managed בסרגל, ולא רק בתור הפנימי.</li>
+<li><b>טוקן ניהול:</b> ‏worker-gateway נארז פנימה וטוקן ניהול ל־loopback נוצר אוטומטית. זו הרשאה חדשה שנוצרת לבד על המכונה.</li>
+<li><b>סביבות עבודה:</b> ‏<code>qwen serve --managed --managed-only</code> מקבל <code>--workspace</code> חוזר כדי לרשום פרויקטים או לעשות בהם שימוש חוזר; בלי הדגל לא מיובא כלום.</li>
+<li><b>בדרך אבל כבוי:</b> מנוע לתמונות גיבוי מוצפנות בקבצים שלא דורסים מפתח קיים, עם אדפטר ל־Aliyun OSS, והגיבוי לא מופעל עדיין. גם מדדי H2 מקומיים ל־JDBC כבויים כברירת מחדל.</li>
+<li><b>שינוי שובר:</b> אין כזה מוכרז ב־0.33.1.</li>
+</ul>
+<h3>למה זה חשוב</h3>
+<ul>
+<li><b>הלקוח כבר לא ה־CLI:</b> ‏ACP נותן למנוע אחר, לעורך או ל־Web Shell, להריץ סשן מלא מול אותו daemon. השאלה הופכת מ״איזה כלי אני מריץ״ ל״מי מחזיק את הסשן״.</li>
+<li><b>שטח האמון גדל:</b> שרת מקומי עם טוקן ניהול אוטומטי הוא משטח חדש בכל מכונה שבה הוא רץ, ולא רק בשרתים שמישהו הגדיר בכוונה.</li>
+</ul>
+<h3>איפה זה נוגע</h3>
+<ul>
+<li><b>ב־Podcasto:</b> אישור לפני <code>generate_episode</code> כבר קיים שם כ־<code>confirm=true</code>, ועבודת טיוטה עם etag. השינוי כאן הוא אותו רעיון: ההמתנה לאישור מופיעה במקום שבו מנהלים את העבודה.</li>
+</ul>
+<p class="src">מקור: <a href="https://github.com/QwenLM/qwen-code/releases/tag/v0.33.1">הערות הגרסה v0.33.1</a> (פורסם 28.12 ב־03:28 UTC)</p>
+</div>
+</details>
+<details>
+<summary><span class="num">03</span><span>למה עלות ההקשר הלכה אחרי הספרייה</span><span class="plus">+</span></summary>
+<div class="body">
+<p class="tldr">שורה תחתונה: שחזור ההקשר רשם כל מסמך של הסוכן כמקור לכל קריאת מודל, כך שהעלות עקבה אחרי גודל הספרייה ולא אחרי מה שנכנס לפרומפט. תיקון קטן עם לקח לכל מי שבונה שליפה.</p>
+<h3>מה היה שם</h3>
+<ul>
+<li><b>הבאג:</b> כל מסמך של הסוכן נרשם כמקור לכל קריאת מודל, וכל הקישורים שלו נקראו עד שלוש פעמים בכל קריאה.</li>
+<li><b>ההשלכה:</b> סוכן עם אלפי מסמכים מציג לכל היותר 100 מהם ועוד 50 תיקיות באינדקס, ולכן העלות הלכה אחרי הספרייה ולא אחרי הפרומפט, וכל snapshot שמר את הרשימה המלאה.</li>
+</ul>
+<h3>מה התיקון עשה</h3>
+<ul>
+<li><b>רושמים רק מה שמוצג:</b> רק מה שהאינג'קטורים מרנדרים בפועל, עם אותם סינון ותקרות, ומה שלא נבדק לא נרנדר.</li>
+<li><b>שאילתה מצומצמת:</b> במקום כל שורת קישור, מבקשים מבסיס הנתונים רק את ההפניות שאיבדו גישה.</li>
+<li><b>ניקוי חד פעמי:</b> רשימות מקור ב־snapshots קיימים מתקצרות פעם אחת, וכל מסמך שאולי הוזרק נשאר.</li>
+<li><b>שלב מאוחר:</b> מסמכי always של שלב מאוחר נטענים דרך אינדקס ה־load policy הקיים.</li>
+</ul>
+<h3>מה ללמוד</h3>
+<ul>
+<li><b>למדוד את מה שהגיע:</b> ההפרש בין מה שהיה זמין למה שהמודל קיבל הוא בדיוק מה שמתנפח. רישום לפי הזמינות מנפח גם את החשבון וגם את ה־snapshot.</li>
+<li><b>קצב השחרורים:</b> 0.1.46 עלה ב־28.12 בשעה 03:43 UTC, בתוך שורה צפופה: 0.1.45 (מי מחליט איזו פקודה מקבלת קלט), 0.1.47 (פתיחת דפים בסנדבוקס כשאין מכשיר) ו־0.1.48 (עיגול קרדיטים במודל ההרצה).</li>
+</ul>
+<h3>איפה זה נוגע</h3>
+<ul>
+<li><b>ב־מענה:</b> השליפה שם נמדדת ב־Recall@8, כלומר ההערכה מסתכלת על שמונה התוצאות הראשונות ולא על המאגר. אם שכבת רישום ההקשר תרשום את כל המאגר כמקור, העלות שלה תגדל עם המאגר ולא עם מה שנשלח.</li>
+</ul>
+<p class="src">מקור: <a href="https://github.com/lobehub/lobehub/releases/tag/cli-release%2Fv0.1.46">הערות הגרסה cli-release/v0.1.46</a></p>
+</div>
+</details>
+</section>
+</article></main><footer><div class="wrap">רדאר AI · מקורות וקישורים בתוך כל מהדורה. בדקו תאריך לפני פעולה על מידע שמשתנה.</div></footer></body></html>
