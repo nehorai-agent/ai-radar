@@ -1,0 +1,56 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="OpenCode 2.7.0 מסיר את כלי ה־webfetch לטובת fetch בתוך Code Mode, ופותח קריאה לנתיבי API תחת הרשאה חדשה. גם במהדורה: LobeHub נותנת ללקוח לקבוע תקרת צעדים וקריאות מודל לריצה."><meta name="theme-color" content="#e8f0eb"><title>OpenCode מכניס את כלי העזר לתוך סקריפט | רדאר AI</title><link rel="stylesheet" href="../style.css"></head><body><header><div class="wrap"><a class="mark" href="../index.html">רדאר AI</a><a class="nav" href="../archive.html">כל המהדורות ←</a></div></header><main class="wrap"><article class="panel article"><p class="eyebrow">מהדורת 2026-12-30</p><h1>OpenCode מכניס את כלי העזר לתוך סקריפט</h1><p class="intro">OpenCode 2.7.0 מסיר את כלי ה־webfetch לטובת fetch בתוך Code Mode, ופותח קריאה לנתיבי API תחת הרשאה חדשה. גם במהדורה: LobeHub נותנת ללקוח לקבוע תקרת צעדים וקריאות מודל לריצה.</p><p class="src">חיתוך קודם: 29.12 ב־07:02, שעון ישראל. נבדקו גם רשומת ה־MCP מ־1.8.50 עד 1.8.59 (שינויי כניסה וסריקה), Ollama 0.41 rc0 ו־rc1 (מועמדים בלבד), Qwen Code nightly, Desktop Canary של LobeHub, חבילות ai-sdk של Vercel, langgraph-checkpoint-postgres 3.3.1, pydantic-ai בערוץ bleeding ו־crush nightly: לא נכנסו. יומיים בלי גרסה חדשה ל־Claude Code (2.1.358 מ־24.12) ול־Codex.</p>
+<div class="section">מה שכדאי להבין היום</div>
+<section class="cards">
+<details open>
+<summary><span class="num">01</span><span>כלי העזר מצטמצמים לסקריפט אחד</span><span class="plus">+</span></summary>
+<div class="body">
+<p class="tldr">שורה תחתונה: ב־Code Mode אפשר לקרוא עכשיו גם ל־API של OpenCode עצמו, וה־webfetch הוסר לטובת fetch בתוך סקריפט. אם יש לכם סוכנים מותאמים, שתי הרשאות שם ישתנו.</p>
+<h3>מה השתנה ב־2.7.0</h3>
+<ul>
+<li><b>קריאה פנימית:</b> סקריפטים יכולים לקרוא נתיבי API מאושרים של OpenCode עם <code>fetch("opencode:///api/...")</code>, תחת הרשאה חדשה בשם <code>opencode_api</code>.</li>
+<li><b>שליפה מהאינטרנט:</b> כלי ה־<code>webfetch</code> עמד לבדו והוסר. שליפה עוברת דרך <code>fetch</code> בתוך Code Mode, עדיין תחת הרשאת <code>webfetch</code>.</li>
+<li><b>ברירת מחדל ב־explore:</b> ‏<code>execute</code> מאופשר כברירת מחדל בסוכן <code>explore</code> המובנה. סוכן מותאם ששולל <code>execute</code> צריך לאשר אותו כדי לשלוף כתובות.</li>
+<li><b>סוכנים משניים:</b> הם ממתינים לעבודת הרקע שלהם לפני שהם מדווחים, <code>persistent: true</code> משאיר שרתים באוויר, ונקודות ביקורת של compaction שומרות עליהם ועל המשימות הפעילות.</li>
+<li><b>פקודות מעטפת:</b> ב־Code Mode ברירת המחדל היא 10 דקות, ו־0 מכבה את התקרה.</li>
+<li><b>דגלים שנעלמו:</b> ‏<code>subagent_join</code>, ‏<code>codemode_shell_timeout</code>, ‏<code>opencode_api</code>, ‏<code>compaction_jobs</code> ו־<code>litellm_gateways</code> הפכו לקבועים, ו־<code>no_project</code> הוחלף בהגדרת תיקיית Home. שאריות <code>experimental.&lt;flag&gt;</code> בקונפיג מתעלמים מהן, ולכן כיבוי מפורש כבר לא עובד.</li>
+<li><b>זהות פרויקט:</b> ריפו עם אותיות מעורבות בכתובת, או נתיב SCP בלי משתמש, מקבל עכשיו מזהה פרויקט אחד, והסשנים וההרשאות עוברים אוטומטית.</li>
+</ul>
+<h3>למה זה חשוב</h3>
+<ul>
+<li><b>הרשאה לפי נתיב:</b> ‏<code>opencode_api</code> לא נותן ״גישה ל־API״ אלא התאמה לדפוס נתיב, וסוכן <code>plan</code> שולל אותו כברירת מחדל. זו בדיוק השאלה שכל שרת MCP פוגש: מי מאשר מה, ובאיזו רזולוציה.</li>
+<li><b>מעט כלים, יותר משטח:</b> כשכלי נפרד נעלם לטובת <code>fetch</code> בתוך סקריפט, ההרשאה היא המקום שבו נקבע הגבול. מי שמנהל סוכנים לפי רשימת כלים יגלה שהרשימה קצרה יותר וההרשאות חשובות יותר.</li>
+<li><b>מה לבדוק לפני עדכון:</b> סוכנים מותאמים ששוללים <code>execute</code> לא ישלפו יותר כתובות עד שיאשרו אותו, וסוכנים ששולחים בקשות ל־<code>opencode://</code> צריכים כלל <code>opencode_api</code> מפורש.</li>
+</ul>
+<h3>איפה זה נוגע</h3>
+<ul>
+<li><b>ב־Podcasto:</b> השרת שם מחייב טוקן עם scopes לכל פעולה. ‏<code>opencode_api</code> הוא אותו רעיון בשכבה אחרת: הרשאה לפי נתיב ולא לפי כלי שלם.</li>
+</ul>
+<p class="src">מקור: <a href="https://github.com/sst/opencode/releases/tag/v2.7.0">הערות הגרסה v2.7.0</a> (פורסם 29.12 ב־08:51 UTC; הריפו עונה היום תחת anomalyco/opencode)</p>
+</div>
+</details>
+<details>
+<summary><span class="num">02</span><span>תקרה לכל ריצה, לא לסוכן</span><span class="plus">+</span></summary>
+<div class="body">
+<p class="tldr">שורה תחתונה: ב־LobeHub הלקוח קובע כמה צעדים וכמה קריאות מודל מותרות לריצה אחת, וריצה שממתינה לתור שומרת על התקרה שלה.</p>
+<h3>מה נוסף בשורת ה־CLI</h3>
+<ul>
+<li><b>תקרת צעדים:</b> ‏<code>execAgent</code> ו־<code>execAgents</code> מקבלים <code>maxSteps</code> אופציונלי, ו־<code>lh agent run</code> מקבל <code>--max-steps</code>. ריצה שממתינה למקום פנוי שומרת על התקרה שלה.</li>
+<li><b>תקרת קריאות מודל:</b> הלקוח יכול להגביל את מספר קריאות המודל של ריצה, בנפרד מתקרת הצעדים.</li>
+<li><b>תור במקום דחייה:</b> כשריצות ישירות ממלאות את תקרת ההקבלה, הן נכנסות לתור במקום ליפול.</li>
+<li><b>מי יצר את מי:</b> כל סוכן נרשם עם הסוכן שיצר אותו, ולכן אפשר לשייך ריצה לשרשרת שהולידה אותה.</li>
+<li><b>הרצה חיצונית:</b> האימג' מקבל כניסה אחת, <code>/app/eval.cjs</code>, עם <code>serve</code>, ‏<code>run</code>, ‏<code>result</code> ו־<code>sandbox</code>, וחבילת Python שמאפשרת <code>harbor run --agent lobehub:Agent</code>. הפקודות רצות במכולה של המשימה עצמה, במקום שבו הבודק מסתכל.</li>
+</ul>
+<h3>למה זה חשוב</h3>
+<ul>
+<li><b>שתי תקרות, שתי שאלות:</b> תקרת צעדים מגבילה את אורך הריצה, ותקרת קריאות המודל מגבילה את העלות. ריצה יכולה להיות קצרה ויקרה, או ארוכה וזולה, ולכן צריך את שתיהן.</li>
+<li><b>למדוד לפני להגביל:</b> הכניסה לאימג' הופכת את האפליקציה למשהו שאפשר להריץ בהערכה חיצונית. קובעים תקרה אחרי שרואים את הפיזור, לא לפני.</li>
+</ul>
+<h3>איפה זה נוגע</h3>
+<ul>
+<li><b>ב־Podcasto:</b> העלות שם יושבת בפעולה אחת, יצירת פרק, ולא לאורך ריצה. שם השאלה היא כמה פעמים מותר לקרוא לפעולה היקרה, וזו תקרה מסוג אחר מזה שנכנס כאן.</li>
+</ul>
+<p class="src">מקורות: <a href="https://github.com/lobehub/lobehub/releases/tag/cli-release%2Fv0.1.112">0.1.112</a> · <a href="https://github.com/lobehub/lobehub/releases/tag/cli-release%2Fv0.1.113">0.1.113</a> · <a href="https://github.com/lobehub/lobehub/releases/tag/cli-release%2Fv0.1.110">0.1.110</a></p>
+</div>
+</details>
+</section>
+</article></main><footer><div class="wrap">רדאר AI · מקורות וקישורים בתוך כל מהדורה. בדקו תאריך לפני פעולה על מידע שמשתנה.</div></footer></body></html>
