@@ -1,0 +1,84 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="agno 3.3.7 מוסיף קליטה של אתר שלם לבסיס ידע, עם גילוי דפים דרך llms.txt ומפות אתר ושרענון עמוד בודד. גם במהדורה: Qwen Code מפסיק לשאול על קריאות שגרתיות, ו־FastEmbed מקבל מודל של Qdrant עם חלון של 8192 טוקנים."><meta name="theme-color" content="#e8f0eb"><title>בסיס ידע שנבנה מכתובת אחת | רדאר AI</title><link rel="stylesheet" href="../style.css"></head><body><header><div class="wrap"><a class="mark" href="../index.html">רדאר AI</a><a class="nav" href="../archive.html">כל המהדורות ←</a></div></header><main class="wrap"><article class="panel article"><p class="eyebrow">מהדורת 2026-12-31</p><h1>בסיס ידע שנבנה מכתובת אחת</h1><p class="intro">agno 3.3.7 מוסיף קליטה של אתר שלם לבסיס ידע, עם גילוי דפים דרך llms.txt ומפות אתר ושרענון עמוד בודד. גם במהדורה: Qwen Code מפסיק לשאול על קריאות שגרתיות, ו־FastEmbed מקבל מודל של Qdrant עם חלון של 8192 טוקנים.</p><p class="src">חיתוך קודם: 30.12 ב־06:44, שעון ישראל. נבדקו גם שורת ה־CLI של LobeHub מ־0.1.126 עד 0.1.133 (MCP Apps הופעל לכולם והסרת דגל), רשומת ה־MCP מ־1.8.60 עד 1.8.63 (עימוד היסטוריית גרסאות), opencode-native preview.11, gemini-cli nightly, crush nightly, Desktop Canary של LobeHub ו־pydantic-ai בערוץ bleeding: לא נכנסו. אין גרסה חדשה ל־Claude Code או ל־Codex מאז 24.12 ו־28.12.</p>
+<div class="section">מה שכדאי להבין היום</div>
+<section class="cards">
+<details open>
+<summary><span class="num">01</span><span>בסיס ידע שנבנה מכתובת אחת</span><span class="plus">+</span></summary>
+<div class="body">
+<p class="tldr">שורה תחתונה: ‏agno מוסיף קליטה שמגלה דפים מ־<code>llms.txt</code> וממפות אתר, שומרת כל עמוד בנפרד ומרעננת אותו לבד. זה בדיוק החלק שנכתב ידנית לפני אינדוקס.</p>
+<h3>מה נוסף ב־3.3.7</h3>
+<ul>
+<li><b>קליטה מכתובת:</b> ‏<code>knowledge.ingest(url=..., max_pages=25, instructions=...)</code> ו־<code>aingest()</code> בונים בסיס ידע מכתובת ציבורית, ומחזירים דוח טיפוסי.</li>
+<li><b>גילוי דפים:</b> הדפים נמצאים דרך <code>llms.txt</code>, מפות אתר וניווט, ומדורגים מקומית. אפשר לבחור אותם גם עם מודל, וזו תוספת שעולה כסף.</li>
+<li><b>עמודים נפרדים:</b> כל עמוד נשמר לבד וניתן לרענן אותו בנפרד, בלי לבנות מחדש את כל בסיס הידע.</li>
+<li><b>גם לסוכן:</b> ‏<code>KnowledgeManagementTools</code> נותן את אותה קליטה לסוכן, עם מודל או <code>intelligent=True</code>, ו־AgentOS יודע לרענן עמוד בודד מהכתובת שנשמרה.</li>
+<li><b>התקדמות בכלי:</b> כל כלי אסינכרוני יכול לקרוא ל־<code>report_tool_progress(status, message, data)</code>. הדיווח נשלח כאירוע <code>ToolCallUpdated</code> ונשמר ב־<code>ToolExecution.progress</code>, ולא נכנס לתוצאה שהמודל קורא.</li>
+<li><b>משימת MCP:</b> קריאת <code>MCPTools</code> שרצה כמשימת MCP מדווחת סטטוס באותו אופן, עם הפרטים ב־<code>ToolExecution.mcp_task</code>.</li>
+<li><b>מודל גיבוי דביק:</b> ‏<code>FallbackConfig(sticky=True)</code> ממשיך עם המודל שהשתלט במקום לשלם על ניסיון כושל בראשי בכל ריצה, ו־<code>retry_primary_after</code> קובע מתי לנסות שוב. כבוי כברירת מחדל.</li>
+<li><b>השהיה ששואלת:</b> ‏<code>run_workflow</code> בשרת ה־MCP של AgentOS תומך ב־elicitation, כך שזרימה שנעצרה שואלת את המשתמש של לקוח ה־MCP, כמו <code>run_agent</code> ו־<code>run_team</code>.</li>
+</ul>
+<h3>למה זה חשוב</h3>
+<ul>
+<li><b>עמוד אחד במקום מאגר שלם:</b> ריענון עמוד בודד הוא ההבדל בין בסיס ידע שמתעדכן לבסיס שמזדקן בשקט. רוב הצינורות שנבנים ידנית מדלגים בדיוק על זה.</li>
+<li><b>התקדמות שאינה תשובה:</b> דיווח התקדמות נשמר מחוץ לתוצאה שהמודל קורא. כלי ארוך מדווח מה קורה בלי לנפח את הפרומפט, וזו הפרדה שקל לפספס.</li>
+<li><b>מקומי מול מודל:</b> הדירוג המקומי זול ובחירת הדפים עם מודל עולה כסף. ההערות מפרידות ביניהם, וזו החלטה לפי גודל האתר ולא לפי טעם.</li>
+</ul>
+<h3>איפה זה נוגע</h3>
+<ul>
+<li><b>ב־מענה:</b> השליפה שם יושבת על pgvector, והתוכן מגיע מצינור ingest שנבנה בנפרד. קליטה מכתובת עם עמודים נפרדים היא החלופה לכתוב את אותו צינור שוב לכל מקור.</li>
+</ul>
+<p class="src">מקור: <a href="https://github.com/agno-agi/agno/releases/tag/v3.3.7">הערות הגרסה v3.3.7</a> (פורסם 31.12 ב־03:15 UTC)</p>
+</div>
+</details>
+<details>
+<summary><span class="num">02</span><span>הסוכן מפסיק לשאול על מה שבטוח</span><span class="plus">+</span></summary>
+<div class="body">
+<p class="tldr">שורה תחתונה: מצב Auto מפסיק לשאול על קריאות ופקודות קריאה מוכרות, ובמקביל ה־SDK מתחיל כברירת מחדל במצב ששואל. שני השינויים הולכים בכיוונים הפוכים ובמקומות הנכונים.</p>
+<h3>מה השתנה ב־0.35.1</h3>
+<ul>
+<li><b>פחות שאלות:</b> ‏Auto מדלג על פרומפטים ועל קריאות מסווג עבור קריאות מקומיות שגרתיות, חיפושים, רישומים, חיתוכי תמונה, עריכות בתיקיית scratch ופקודות מעטפת שזוהו כקריאה בלבד.</li>
+<li><b>ברירת מחדל ב־SDK:</b> ה־SDK של TypeScript ו־Python מעבירים סשנים של stream-JSON ל־Ask Permissions בכלים שתומכים בזה. מצב מפורש והגדרות עדיין גוברים על ברירת המחדל.</li>
+<li><b>תצוגה מקדימה:</b> ה־Web Shell מציג זרימות שמורות עם הקלט והשלבים המתוכננים לפני הרצה, ואחר כך התקדמות, צריכת טוקנים, אישורים וכשלים.</li>
+<li><b>משימות פעילות:</b> לשונית Running tasks ב־Session Overview לסביבות daemon מהימנות, עם חיפוש, סינון, רענון, פתיחת סשן ועצירה שמבקשת אישור.</li>
+<li><b>האצלה בין מרחבים:</b> האצלה מפעילה סשן יעד, מעבירה תור אחד ואת התוצאה, ומאפשרת לעצור אותה.</li>
+<li><b>גיבוי:</b> ה־daemon יכול לתזמן גיבוי מוצפן ל־Alibaba OSS לצד גיבוי תיקיות, עם ניסיונות חוזרים נפרדים והתראות מצונזרות.</li>
+<li><b>שובר:</b> אין שינוי שובר מוכרז ב־0.35.1.</li>
+</ul>
+<h3>למה זה חשוב</h3>
+<ul>
+<li><b>אותו עיקרון בשני הקשרים:</b> ‏Auto מפסיק לשאול במקום שבו הסיכון נמוך ויש אדם ליד המסך, וה־SDK מתחיל לשאול במקום שבו אין אדם כזה. זה לא סתירה.</li>
+<li><b>מה לבדוק:</b> סקריפט שמריץ סשנים דרך ה־SDK עלול להיתקע על אישור שלא יגיע. אם יש אוטומציה כזו, צריך להגדיר את המצב במפורש ולא לסמוך על ברירת המחדל.</li>
+<li><b>מה נשאר בחוץ:</b> ההקלה מוגבלת לקריאות ולפקודות קריאה לפי ההערות, ולכן אישור לפני פעולה בתשלום נשאר מחוץ לתחום.</li>
+</ul>
+<h3>איפה זה נוגע</h3>
+<ul>
+<li><b>ב־Podcasto:</b> ‏<code>confirm=true</code> לפני <code>generate_episode</code> הוא אישור שנשאר במפורש בכל קריאה. השינוי ב־Auto לא מקצר אותו, וזה בדיוק מה שרוצים מפעולה שגובה קרדיטים.</li>
+</ul>
+<p class="src">מקור: <a href="https://github.com/QwenLM/qwen-code/releases/tag/v0.35.1">הערות הגרסה v0.35.1</a> (פורסם 31.12 ב־01:38 UTC)</p>
+</div>
+</details>
+<details>
+<summary><span class="num">03</span><span>מודל הטמעה של Qdrant וחלון של 8192 טוקנים</span><span class="plus">+</span></summary>
+<div class="body">
+<p class="tldr">שורה תחתונה: ‏FastEmbed מוסיף מודל הטמעה של Qdrant עם 8192 טוקנים קלט, ותמיכה בטוקנייזר 1.x שמאיצה הטמעת מסמכים ב־1.9 עד 2.3 במודל potion-base-8M.</p>
+<h3>מה נוסף ב־0.10.1</h3>
+<ul>
+<li><b>מודל חדש:</b> ‏<code>Qdrant/polaris-embed-base-en-v1</code>, מודל אנגלי ל־768 ממדים עם 8192 טוקנים קלט, וגרסת int8 בשם <code>-Q</code> שקטנה יותר ולעיתים מהירה יותר על CPU. על CUDA ו־CoreML משתמשים במודל המלא.</li>
+<li><b>טוקנייזר:</b> תמיכה גם ב־1.x וגם ב־0.x. עם 1.x, המודל <code>minishlab/potion-base-8M</code> מטמיע מסמכים מהר פי 1.9 עד 2.3, וההטמעות עצמן לא משתנות.</li>
+<li><b>מה משתנה בשקט:</b> טוקנייזר 1.x מתעלם מ־<code>TOKENIZERS_PARALLELISM</code> ומ־<code>RAYON_NUM_THREADS</code>. כדי להגביל threads קוראים ל־<code>tokenizers.set_max_threads(n)</code> לפני ההטמעה, ומי שרוצה להישאר על 0.x מתקין <code>tokenizers&lt;1</code>.</li>
+<li><b>התקנה חדשה:</b> מקבלת 1.x אלא אם חבילה אחרת דורשת 0.x.</li>
+</ul>
+<h3>למה זה חשוב</h3>
+<ul>
+<li><b>חלון קלט גדול:</b> 8192 טוקנים לשלם אחד משנים את גודל הקטע שאפשר להטמיע בלי לחתוך, וזה משפיע ישירות על איך בונים chunking.</li>
+<li><b>מהירות בלי שינוי וקטור:</b> ההאצה מגיעה מהטוקנייזר ולא מהמודל, ולכן ההטמעות נשארות זהות ואפשר לשדרג בלי להטמיע מחדש את כל המאגר.</li>
+<li><b>הגדרה שהפסיקה לעבוד:</b> הגבלת threads עברה ממשתנה סביבה לקריאה מפורשת. תהליך שקיווה ש־<code>TOKENIZERS_PARALLELISM</code> יעשה את זה יגלה שהוא לא נקרא.</li>
+</ul>
+<h3>איפה זה נוגע</h3>
+<ul>
+<li><b>ב־מענה:</b> השליפה שם נמדדת ב־Recall@8 על מודל הטמעה אחד. מודל עם חלון של 8192 טוקנים מאפשר קטעים ארוכים יותר, וזו בחירה שנכון למדוד מול הבסיס הקיים ולא להחליף לפי תחושה.</li>
+</ul>
+<p class="src">מקור: <a href="https://github.com/qdrant/fastembed/releases/tag/v0.10.1">הערות הגרסה v0.10.1</a> (פורסם 30.12 ב־20:04 UTC)</p>
+</div>
+</details>
+</section>
+</article></main><footer><div class="wrap">רדאר AI · מקורות וקישורים בתוך כל מהדורה. בדקו תאריך לפני פעולה על מידע שמשתנה.</div></footer></body></html>
