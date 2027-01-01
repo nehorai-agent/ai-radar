@@ -1,0 +1,57 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="LobeHub מפעיל inbound webhooks ו־MCP Events לכולם, כך שכל מערכת יכולה להריץ סוכן בקריאת HTTP. גם במהדורה: רשומת ה־MCP מתקנת בדיקות שגויות ומגבילה בקשות משותפות."><meta name="theme-color" content="#e8f0eb"><title>לכל סוכן יש עכשיו כתובת שמעירה אותו | רדאר AI</title><link rel="stylesheet" href="../style.css"></head><body><header><div class="wrap"><a class="mark" href="../index.html">רדאר AI</a><a class="nav" href="../archive.html">כל המהדורות ←</a></div></header><main class="wrap"><article class="panel article"><p class="eyebrow">מהדורת 2027-01-01</p><h1>לכל סוכן יש עכשיו כתובת שמעירה אותו</h1><p class="intro">LobeHub מפעיל inbound webhooks ו־MCP Events לכולם, כך שכל מערכת יכולה להריץ סוכן בקריאת HTTP. גם במהדורה: רשומת ה־MCP מתקנת בדיקות שגויות ומגבילה בקשות משותפות.</p><p class="src">חיתוך קודם: 31.12 ב־06:53, שעון ישראל. נבדקו גם OpenHands v1.60.1 (תיקוני באגים), Ollama 0.41.0-rc2 (מועמד), Qwen nightly, gemini-cli nightly, crush nightly, חבילות ai-sdk של Vercel, Desktop Canary של LobeHub ו־pydantic-ai בערוץ bleeding: לא נכנסו. ליל ראש השנה, ואין גרסה חדשה ל־Claude Code או ל־Codex.</p>
+<div class="section">מה שכדאי להבין היום</div>
+<section class="cards">
+<details open>
+<summary><span class="num">01</span><span>לכל סוכן יש עכשיו כתובת שמעירה אותו</span><span class="plus">+</span></summary>
+<div class="body">
+<p class="tldr">שורה תחתונה: כל סוכן ב־LobeHub יכול לקבל כתובת webhook שמעירה אותו מקריאת HTTP, ושרתי MCP יכולים להפעיל סוכן כשמגיע אירוע. הדגל הוסר וזה פתוח לכולם.</p>
+<h3>מה השתנה</h3>
+<ul>
+<li><b>הדגל הוסר:</b> ‏inbound webhooks ו־MCP Events פתוחים לכולם. ‏<code>enableWebhook</code> נשאר קבוע <code>true</code> בשכבת הלקוח כי לקוחות desktop ששוחררו עדיין קוראים אותו.</li>
+<li><b>מה זה webhook:</b> לכל סוכן יש כתובת וקריאה עם מפתח. מי שמחזיק במפתח יכול להעיר את הסוכן, והמפתח מוצג פעם אחת ונשמר מוצפן.</li>
+<li><b>מה שולחים:</b> כל גוף, JSON, טופס או טקסט, עד 256KB. פרמטרים של השאילתה עוברים לסוכן חוץ מ־<code>thread</code> ו־<code>key</code>.</li>
+<li><b>איך עונים:</b> ‏202 accepted מיד והסוכן רץ ברקע. מפתח שגוי 401, מושהה 409, נמחק 410, גוף גדול 413, ‏multipart 415, ויותר מדי קריאות 429.</li>
+<li><b>שרשורים ואידמפוטנסי:</b> מפתח thread ממשיך לאותו טופיק, וכותרות <code>Idempotency-Key</code> מונעות הרצה כפולה בנסיון חוזר.</li>
+<li><b>מגבלות:</b> 120 קריאות בדקה לכל חבר בסביבה, ו־30 הרצות ב־10 דקות לכל webhook. קריאות שממתינות מטופלות יחד, עד 20 בבת אחת.</li>
+<li><b>אישורים:</b> כברירת מחדל ריצה מ־webhook עוברת באותם כללי אישור של הודעה רגילה. אפשר להפעיל auto-approve ל־webhook מהימן.</li>
+<li><b>תוצאות לערוץ:</b> אפשר לפרסם את התשובה לערוץ או לשרשור בו, אבל זה מחייב auto-approve כי אין מי שיאשר בתוך הערוץ.</li>
+</ul>
+<h3>למה זה חשוב</h3>
+<ul>
+<li><b>מי מחזיק במפתח:</b> כתובת webhook היא דרך להריץ סוכן בלי אדם באמצע. זה נוח, וזה גם אומר שהמפתח הוא הרשאה מלאה להעיר את הסוכן.</li>
+<li><b>ברירת המחדל היא אישור:</b> ריצה שמגיעה מ־webhook לא עוקפת את כללי האישור. זה ההבדל בין אוטומציה ששולטת לבין כזו שרק מציעה.</li>
+<li><b>עלות:</b> כל ריצה עוברת קרדיטים, ולכן המגבלות על מספר ההרצות הן גם מגבלת חשבון.</li>
+</ul>
+<h3>איפה זה נוגע</h3>
+<ul>
+<li><b>ב־Podcasto:</b> השרת שם הוא צד אחד של MCP. ‏MCP Events הוא הכיוון ההפוך, שרת שמפעיל סוכן כשקורה משהו. אם Podcasto יפרסם אירועים כאלה, השאלה מי מנוי עליהם היא החלטה ולא ברירת מחדל.</li>
+</ul>
+<p class="src">מקורות: <a href="https://github.com/lobehub/lobehub/releases/tag/cli-release%2Fv0.1.148">הערות הגרסה cli-release/v0.1.148</a> · <a href="https://lobehub.com/docs/usage/agent/webhooks">תיעוד ה־webhooks</a> (פורסם 1.1 ב־02:34 UTC)</p>
+</div>
+</details>
+<details>
+<summary><span class="num">02</span><span>פחות אזהרות שווא בבדיקות של רשומת ה־MCP</span><span class="plus">+</span></summary>
+<div class="body">
+<p class="tldr">שורה תחתונה: רשומת ה־MCP מפרידה דוגמאות קוד מטקסט בדף, ומגבילה בקשות משותפות בין עותקים של הרשומה. אם פרסום שלכם נחסם על טקסט תיעוד, זה התיקון.</p>
+<h3>מה השתנה ב־1.8.64 ו־1.8.65</h3>
+<ul>
+<li><b>בדיקות מדויקות יותר:</b> בדיקות התקנה באתר מפרידות עכשיו דוגמאות קוד מטקסט ומתאי טבלה סמוכים. טקסט לפתרון תקלות כמו <code>npx is missing</code> כבר לא מסמן את חבילת ה־npm. פקודות מפורשות ונעילות גרסה עדיין מזוהות.</li>
+<li><b>קלט לפני מסד:</b> ‏<code>/v0/servers</code> ו־<code>/v0.1/servers</code> מחזירים 400 לשמות חיפוש עם UTF-8 פגום או בייט NUL, עוד לפני השאילתה ל־PostgreSQL. בדיקות האורך מחזירות עדיין 422.</li>
+<li><b>מגבלות משותפות:</b> בדיקות אירוח ואתר אופציונליות חולקות מגבלות בקשות בין עותקים של הרשומה, ופרסום ואימות מקוון משתמשים באותה מגבלה. הסריקה מגבילה בקשות ליעד אחד גם כשמדובר בשמות שונים, ועוצרת כשמגיעה ל־throttling.</li>
+<li><b>כלי ניהול:</b> מנהלים יכולים להריץ <code>tools/admin/moderation.py oauth-preview</code> כדי לעבור על חלופות אירוח מוגנות. הדוח לא מאשר עריכות, והרשאות OAuth אופציונליות וכבויות כברירת מחדל.</li>
+<li><b>מיגרציה:</b> רשומות מקומיות מיישמות מיגרציה 036 בעלייה.</li>
+</ul>
+<h3>למה זה חשוב</h3>
+<ul>
+<li><b>אזהרה על טקסט:</b> בדיקה שמזהה אזכור של חבילה בתיעוד חוסמת פרסומים על שטויות. הפרדת קוד מטקסט היא תיקון קטן עם השפעה על מי שמפרסם.</li>
+<li><b>גבולות ברורים:</b> בדיקה לפני מסד חוסכת עבודה, ומגבלה משותפת מונעת מעותק אחד לשרוף את המכסה של כולם.</li>
+</ul>
+<h3>איפה זה נוגע</h3>
+<ul>
+<li><b>ב־Podcasto:</b> אם תפרסם שם את השרת, אותם כללי בדיקה יחולו על דף התיעוד שלו. שווה לבדוק שהפקודות בדף כתובות כדוגמת קוד ולא כטקסט חופשי.</li>
+</ul>
+<p class="src">מקורות: <a href="https://github.com/modelcontextprotocol/registry/releases/tag/v1.8.65">1.8.65</a> · <a href="https://github.com/modelcontextprotocol/registry/releases/tag/v1.8.64">1.8.64</a></p>
+</div>
+</details>
+</section>
+</article></main><footer><div class="wrap">רדאר AI · מקורות וקישורים בתוך כל מהדורה. בדקו תאריך לפני פעולה על מידע שמשתנה.</div></footer></body></html>
