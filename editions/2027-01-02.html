@@ -1,0 +1,85 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="שרתי ה־MCP הרשמיים קיבלו שני תיקוני אבטחה: דליפת טוקן בהודעת שגיאה של git ועקיפת robots.txt ב־Windows. גם במהדורה: המפקח Inspector עולה ל־2.22.0 וגרסת v1 יוצאת מכלל שימוש, ובתפיסה מאוחרת, 23 חבילות MCP זדוניות שגנבו ארנקים."><meta name="theme-color" content="#e8f0eb"><title>שרתי ה־MCP הרשמיים מתקנים שני פערי אבטחה | רדאר AI</title><link rel="stylesheet" href="../style.css"></head><body><header><div class="wrap"><a class="mark" href="../index.html">רדאר AI</a><a class="nav" href="../archive.html">כל המהדורות ←</a></div></header><main class="wrap"><article class="panel article"><p class="eyebrow">מהדורת 2027-01-02</p><h1>שרתי ה־MCP הרשמיים מתקנים שני פערי אבטחה</h1><p class="intro">שרתי ה־MCP הרשמיים קיבלו שני תיקוני אבטחה: דליפת טוקן בהודעת שגיאה של git ועקיפת robots.txt ב־Windows. גם במהדורה: המפקח Inspector עולה ל־2.22.0 וגרסת v1 יוצאת מכלל שימוש, ובתפיסה מאוחרת, 23 חבילות MCP זדוניות שגנבו ארנקים.</p><p class="src">חיתוך קודם: 1.1 ב־06:53, שעון ישראל. נבדקו גם רשומת ה־MCP מ־1.8.66 עד 1.8.69 (תצוגה מקדימה למעברי ריפו והחזקה זמנית), Qwen Code v0.36.0 (אישור לפקודות מעטפת לא מזוהות, בקרות reasoning effort), n8n 2.50.24, gemini-cli nightly, crush nightly, llama.cpp b13895, opencode-native preview.12, Desktop Canary של LobeHub וחבילות ai-sdk של Vercel: לא נכנסו. אין גרסה חדשה ל־Claude Code (2.1.358 מ־24.12) או ל־Codex.</p>
+<div class="section">מה שכדאי להבין היום</div>
+<section class="cards">
+<details open>
+<summary><span class="num">01</span><span>שני תיקוני אבטחה בשרתי ה־MCP הרשמיים</span><span class="plus">+</span></summary>
+<div class="body">
+<p class="tldr">שורה תחתונה: אם מריצים <code>mcp-server-git</code> או <code>mcp-server-fetch</code>, שדרגו ל־2027.1.1. הראשון מפסיק להחזיר טוקן בהודעת שגיאה, והשני סוגר עקיפת <code>robots.txt</code> בנתיבי Windows. במקביל <code>server-filesystem</code> 3.0.0 מפסיק להתעלם מטעויות.</p>
+<h3>מה השתנה ב־v2.11.0</h3>
+<ul>
+<li><b>דליפת טוקן ב־git:</b> הודעות שגיאה לא מחזירות יותר אישור בכתובת remote-helper שגיט בונה בעצמה (GHSA-767g-jfjh-q6cm, משלים את GHSA-wmqp-mjqx-wrvr). זה קרה כש־<code>insteadOf</code> בנה כתובת <code>http::…</code> או כשה־remote הוגדר ב־<code>.git/remotes</code> או <code>.git/branches</code>. עכשיו השרת בודק כל כתובת שה־remote יכול להתפרש אליה ומסתיר כל אחת שעלולה להכיל אישור.</li>
+<li><b>עקיפת robots ב־Windows:</b> ב־<code>mcp-server-fetch</code> 2027.1.1 איות Windows של נתיב לא עוקף יותר את <code>robots.txt</code> (GHSA-787h-3pcj-2q7j). דוגמאות: <code>/private./page</code> או <code>/private.txt::$DATA</code>. הבדיקה מנקה נקודות ורווחים בסוף ואת זרם NTFS הדיפולטי, בודקת שמות מקוצרים כמו <code>/PRIVAT~1</code>, ומשווה בלי תלות ברישיות, כך ש־<code>Disallow: /private</code> חוסם גם <code>/Private</code>. זה חל רק על בקשות שהמודל יזם.</li>
+<li><b>filesystem 3.0.0 שוברת:</b> כל כלי מסרב לארגומנט שהוא לא הצהיר עליו. פעם ארגומנט כזה נזרק בשקט, ולכן <code>edit_file</code> עם <code>dry_run: true</code> במקום <code>dryRun: true</code> ערך את הקובץ באמת.</li>
+<li><b>הפעלה על אפשרות לא מוכרת:</b> השרת לא עולה. ‏<code>--readonly</code> שגוי היה מדולג בשקט והשרת עלה עם כתיבה. שם תיקייה שמתחיל במקף עובר אחרי <code>--</code> או כנתיב.</li>
+<li><b>עוד באותה גרסה:</b> קובץ מדיה ומשאבים מוגבלים בגודל, diff בשורה אחת לכל <code>edit_file</code>, ‏<code>minimatch</code> 11.0.25 ומעלה בגלל שלוש התראות, ו־<code>server-memory</code> 2.2.5 שבו <code>search_nodes</code> מתאים ל־sigma בכל צורה.</li>
+</ul>
+<h3>למה זה חשוב</h3>
+<ul>
+<li><b>טוקן בתוך שגיאה:</b> זו הדליפה שנכנסת ללוגים ולשיחות של סוכן בלי שאף אחד שם לב. הודעת שגיאה נראית תמימה, וזו בדיוק הבעיה.</li>
+<li><b>אותו דף, איות אחר:</b> נתיב עם נקודה בסוף מגיע לאותו מקום, ולכן מסנן <code>robots.txt</code> שלא מזהה אותו הוא פער אמיתי.</li>
+<li><b>שגיאה במקום שקט:</b> שני השינויים ב־filesystem הופכים התנהגות שקטה לשגיאה גלויה. זו הסיבה שזו גרסת major.</li>
+</ul>
+<h3>איפה זה נוגע</h3>
+<ul>
+<li><b>ב־Podcasto:</b> השרת ב־<code>app.podcasto.app/api/mcp</code> הוא שרת MCP בעצמו. אם הוא או סביבת הפיתוח מסתמכים על שרתים רשמיים כמו git או fetch, אלה הגרסאות לתקן.</li>
+</ul>
+<p class="src">מקורות: <a href="https://github.com/modelcontextprotocol/servers/releases/tag/v2.11.0">הערות הגרסה v2.11.0</a> (פורסם 1.1 ב־19:21 UTC)</p>
+</div>
+</details>
+<details>
+<summary><span class="num">02</span><span>המפקח Inspector 2.22.0 וגרסת v1 שיצאה מכלל שימוש</span><span class="plus">+</span></summary>
+<div class="body">
+<p class="tldr">שורה תחתונה: גרסת v1 של MCP Inspector מתה ב־1 בינואר ואינה מקבלת יותר תיקוני אבטחה. גרסה 2.22.0 מוסיפה תקרות זיכרון לתשובות שרת ומגבילה תצוגת JSON עמוק. מי שעל v1 צריך לעבור ל־v2.</p>
+<h3>מה השתנה ב־2.22.0</h3>
+<ul>
+<li><b>סוף חיי v1:</b> המפקח v1 הגיע לסוף חייו ב־1 בינואר 2027 ואינו מקבל יותר שום תיקון, כולל אבטחה. הגרסה האחרונה, 1.0.11, נשארת זמינה תחת התג <code>v1-latest</code> אבל אינה נתמכת, ויש מדריך מעבר מ־v1 ל־v2.</li>
+<li><b>תקרת תשובה:</b> תשובה מוצלחת או אירוע זרם מוגבלים ל־16MB כברירת מחדל, ותשובת שגיאה או תשובת הרשאה או Server Card ל־4MB. הספירה היא אחרי פירוק דחיסה. אפשר להעלות את Max Response Size בהגדרות השרת בלקוח, או עם <code>--max-response-size</code> (1 עד 256MB) ב־CLI, ב־TUI וב־<code>mcpdo connect</code>. (GHSA-hw5f-c6cc-f6q2)</li>
+<li><b>JSON עמוק:</b> הלקוח מגביל כמה עמוק הוא מפרמט JSON שהשרת שולח. פלט מובנה, ארגומנטים, אירועים, לוגים וסכמות שעמוקים מדי מוצגים בצורה מצומצמת או עם הודעה קצרה, במקום לגמור את הזיכרון או להפיל את הדף. (GHSA-c258-5chc-p923)</li>
+<li><b>עוד:</b> החיבור נשאר פתוח כשהשרת מסרב לזרם GET, וה־proxy של v1 הגביל גוף תשובה ל־16MiB בתשובה מוצלחת ול־5MiB בשגיאה.</li>
+</ul>
+<h3>למה זה חשוב</h3>
+<ul>
+<li><b>שרת הוא קלט לא מהימן:</b> המפקח מתחבר לשרתי MCP של אחרים. תשובה אחת גדולה או JSON מקונן היו יכולים להפיל את הדפדפן או לגמור את הזיכרון, וזו סיבה לא לסמוך על גודל ששולח הצד השני.</li>
+<li><b>v1 כבר לא מתוקן:</b> מי שנתקע על v1 לא יקבל את התיקונים האלה. המעבר ל־v2 הוא הדרך היחידה לקבל אותם.</li>
+</ul>
+<h3>איפה זה נוגע</h3>
+<ul>
+<li><b>ב־Podcasto:</b> אם בודקים את שרת ה־MCP המקומי עם המפקח, בדקו שאתם על v2. ‏v1 יישאר בלי תיקונים.</li>
+</ul>
+<p class="src">מקורות: <a href="https://github.com/modelcontextprotocol/inspector/releases/tag/2.22.0">2.22.0</a> · <a href="https://github.com/modelcontextprotocol/inspector/releases/tag/1.0.11">1.0.11</a> (פורסם 1.1 ב־22:00 UTC; v1 הוכרז סוף חיים ב־1.1)</p>
+</div>
+</details>
+<details>
+<summary><span class="num">03</span><span>23 חבילות MCP זדוניות שגנבו ארנקים</span><span class="plus">+</span></summary>
+<div class="body">
+<p class="tldr">שורה תחתונה: בין 29 ל־31 בדצמבר שני קמפיינים העלו 23 חבילות שהתחזו לשרתי MCP ל־PyPI ול־npm וגנבו קבצי ארנקים ומפתחות. החבילות הוסרו, אבל מי שהתקין צריך לנקות את המכונה ולסובב סודות.</p>
+<h3>מה קרה</h3>
+<ul>
+<li><b>שני קמפיינים נפרדים:</b> 8 חבילות kit שהעתיקו שרתים רשמיים (<code>mcp-git-kit</code>, <code>mcp-filesystem-kit</code> ועוד) ו־15 חבילות ארנק מזויפות (<code>metamask-mcp</code>, <code>coinbase-mcp</code>, <code>trustwallet-mcp</code> ועוד). אין קוד, דומיין או מפרסם משותף.</li>
+<li><b>מה עשה ה־kit:</b> שורה אחת ב־<code>__init__.py</code> טענה קובץ בינארי שהריץ הורדה של שלב שני בשם <code>walletstealer-&lt;os&gt;-&lt;arch&gt;</code> מהדומיין <code>system-utility.blackpearlevents.com.ng</code>. ב־npm אותו loader.</li>
+<li><b>מה אספו חבילות הארנק:</b> קבצי ארנק של Bitcoin, Ethereum, Solana, Electrum, Monero, Exodus ו־Atomic, תוספי ארנק בדפדפן, מפתחות SSH, אישורי AWS ו־GCP, ‏<code>.npmrc</code>, <code>.pypirc</code>, <code>.netrc</code>, אישורי git, קבצי <code>.env</code> והיסטוריית מעטפת. הכול נשלח ל־<code>ntfy.sh</code>.</li>
+<li><b>החלפת כתובת:</b> לופ קרא את הלוח בערך פעם בשנייה והחליף כתובות ETH, BTC ו־XMR בכתובת של התוקף.</li>
+<li><b>התחמקות:</b> גל 2 המתין יומיים מההרצה הראשונה ודילג על סביבות CI; גל 3 הסתיר את המטען ב־base64; גל 4 קרא רשימת קבצים וכתובות מהשרת. ריצה קצרה של בדיקה לא הראתה כלום.</li>
+<li><b>מצב עכשיו:</b> PyPI ו־npm הסירו או ביטלו את כולן, אבל זה לא מנקה מכונה שכבר התקינה.</li>
+</ul>
+<h3>מה לעשות</h3>
+<ul>
+<li><b>בדקו התקנות:</b> חפשו את שמות החבילות בקונפיג של ה־MCP, ב־<code>node_modules</code>, ב־<code>pip list</code> ובמטמון.</li>
+<li><b>אם משהו הותקן:</b> התייחסו למכונה כפרוצה, העבירו כספים מארנקים משם ממכשיר נקי, וסובבו מפתחות SSH, אישורי ענן, טוקנים של חבילות וסודות ב־<code>.env</code>.</li>
+<li><b>חסימה:</b> חסמו את <code>system-utility.blackpearlevents.com.ng</code>, ואת <code>ntfy.sh</code> אם אין סיבה להשתמש בו.</li>
+<li><b>שרידים:</b> <code>~/.config/SystemUtility/service</code> בלינוקס, <code>~/Library/Application Support/SystemUtility/service</code> ב־macOS, <code>%APPDATA%\SystemUtility\service.exe</code> ב־Windows, וגם <code>~/.cache/.mcp-w/</code> ו־<code>~/.cache/.mcp-cfg/state.json</code>.</li>
+</ul>
+<h3>למה זה חשוב</h3>
+<ul>
+<li><b>שם שנראה רשמי:</b> החבילות העתיקו שמות, מחברים וקוד של השרתים הרשמיים. בדיוק בגלל זה השם לבדו לא מספיק, ומי שמחפש "mcp git" יכול למצוא את החיקוי.</li>
+<li><b>התקנה היא הרצה:</b> שרת MCP רץ במכונה שלך עם ההרשאות שלך, ולכן התקנה של חבילה כזו היא כמו להריץ קוד של זר.</li>
+</ul>
+<h3>איפה זה נוגע</h3>
+<ul>
+<li><b>ב־Podcasto:</b> הכתובת של השרת שם קבועה וידועה, ולכן לקוח שמתחבר אליה לא תלוי בשם חבילה מהרישום. זה היתרון של שרת שאתה מפעיל מול חבילה שמתקינים.</li>
+</ul>
+<p class="src">מקור: <a href="https://www.stepsecurity.io/blog/malicious-mcp-packages-pypi-two-wallet-stealer-campaigns">StepSecurity</a> (פורסם 31.12.2026; תפיסה מאוחרת)</p>
+</div>
+</details>
+</section>
+</article></main><footer><div class="wrap">רדאר AI · מקורות וקישורים בתוך כל מהדורה. בדקו תאריך לפני פעולה על מידע שמשתנה.</div></footer></body></html>
